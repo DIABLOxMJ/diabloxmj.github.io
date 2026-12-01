@@ -1,65 +1,54 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="../sources/img/icon.ico">
-    <title>DIABLOxMJ | Resources packs</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../sources/styles.css">
-</head>
-<body class="bg-[#f0f0f0] flex flex-col min-h-screen" style="background-image: url('sources/img/background_dark.png'); background-size: 5%; background-repeat: repeat;">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" type="image/x-icon" href="./sources/img/icon/icon.ico">
+		<title>DIABLOxMJ | Accueil</title>
+		<link rel="stylesheet" href="./sources/css/page.css">
+	</head>
+	<body>
+		<header class="header">
+			<nav class="nav">
+				<a class="nav-home" title="DIABLOxMJ" href="index.html">
+					<img class="nav-logo" alt="Logo" src="./sources/img/icon/icon.ico">
+				</a>
+				<div class="nav-link nav-link-start">
+					<a class="nav-link nav-link-blue">Accueil</a>
+					<a class="nav-link nav-link" href="./pages/packs.html">Pack de ressources</a>
+					<a class="nav-link nav-link" href="./pages/mods.html">Pack de mods</a>
+					<a class="nav-link nav-link" href="./pages/tools.html">Outils</a>
+				</div>
+			</nav>
+		</header>
 
-    <div id="global-header"></div>
-    <script src="../sources/scripts/page.js"></script>
-    <script>
-        injecterHeader('./');
-    </script>
+		<main class="main">
+			<section>
+				<h1>La page de création de <a href="https://bio.link/diabloxmj" target="_blank">DIABLOxMJ</a>.</h1>
+				<p>
+					Sur ce site, vous trouverais les créations de pack de ressources, mods, outils et page web, le but de tout réunir sous une même endroit.
+					Je ne répondrait pas au demande externe, ceci est ma plateforme personnel et non destiné à être disponible au grand public.
+				</p>
+				<p>
+					Le site à surtout pour but de sauvegarder et préserver les données et avoir une copie en cas de besoin pour mes projets.
+				</p>
+			</section>
 
-    <section class="text-center pt-10 pb-0 px-4">
-        <h1 class="text-4xl font-bold text-white text-ombre mb-4">Bienvenue sur ma plateforme de resources packs pour Minecraft</h1>
-        <p class="text-xl text-white text-ombre max-w-2xl mx-auto">Sélectionnez la version de votre choix parmi nos différentes gammes de packs.</p>
-    </section>
+			<aside class="profil">
+				<picture><img src="./sources/img/icon/icon.ico" width="256" height="256" alt="Logo"></picture>
+				<b>DIABLOxMJ</b>
+			</aside>
+		</main>
 
-    <main class="flex-grow flex items-center justify-center pt-0 pb-12 px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-4xl" id="colonnes-container">
-        </div>
-    </main>
-
-    <div id="global-footer"></div>
-    <script>
-        injecterFooter('./');
-    </script>
-
-    <div id="notification-toast" class="fixed bottom-8 right-8 bg-gray-900 text-white font-semibold px-6 py-4 rounded shadow-2xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">
-        <p id="notification-message">Message ici</p>
-    </div>
-
-    <script src="../sources/scripts/packlist.js"></script>
-
-    <script>
-        const container = document.getElementById('colonnes-container');
-        const notificationToast = document.getElementById('notification-toast');
-        const notificationMessage = document.getElementById('notification-message');
-        let timeoutNotification;
-
-        function afficherNotification(message) {
-            if (typeof PlaySound === 'function') {
-                PlaySound('notification.mp3', '');
-            }
-
-            notificationMessage.textContent = message;
-            notificationToast.classList.remove('opacity-0');
-            notificationToast.classList.add('opacity-100');
-
-            clearTimeout(timeoutNotification);
-            timeoutNotification = setTimeout(() => {
-                notificationToast.classList.remove('opacity-100');
-                notificationToast.classList.add('opacity-0');
-            }, 3500);
-        }
-
-        initialiserTelechargements('colonnes-container', null, '');
-    </script>
-</body>
+		<footer class="footer">
+			<a target="_blank" href="https://bio.link/diabloxmj"><img class="ico ico-white" src="./sources/img/icon/biolink.svg" alt="Patreon"></a>
+			<a target="_blank" href="https://discord.gg/EYF3nttUGS"><img class="ico ico-discord" src="./sources/img/icon/discord.svg" alt="Discord"></a>
+			<a target="_blank" href="https://www.youtube.com/user/DIABLOxMJ"><img class="ico ico-youtube" src="./sources/img/icon/youtube.svg" alt="YouTube"></a>
+			<a target="_blank" href="https://www.twitch.tv/diabloxmj"><img class="ico ico-twitch" src="./sources/img/icon/twitch.svg" alt="Twitch"></a>
+			<br><br>
+			2026 © DIABLOxMJ. Tous droits réservés.
+			<a class="footer-link" href="legal.html#terms-of-service">Conditions d'utilisation</a> | 
+			<a class="footer-link" href="legal.html#privacy-policy">Politique de confidentialité</a>
+		</footer>
+	</body>
 </html>

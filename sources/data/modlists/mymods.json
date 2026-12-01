@@ -3,10 +3,10 @@
         "dimersion": {
             "img": "../sources/img/mj_mods_dimersion.png",
             "title": "Dimersion Mods (MC v1.21.11)",
-            "description": "Un grand modpack, Ciel de lave, Vision Nettoyer sous liquide, Bouteille d'expérience, Auto Casseur, Bottes Anti-Gravity, Super Outils 3x3",
+            "description": "Ciel de lave, Vision nettoyer dans le liquide, Bouteille d'expérience, Bottes Anti-Gravité, Super Outils 3x3, Auto Casseur",
             "mod_version": "v1.0.0",
             "download": "../packs/Mods/dimersion-1.0.0.jar",
-            "Dependant": {
+            "required": {
                 "Dep_1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"

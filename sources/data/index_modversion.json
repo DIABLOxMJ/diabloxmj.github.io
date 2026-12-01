@@ -1,0 +1,18 @@
+[
+    {
+        "id": "26.3",
+        "file": "sources/data/modlists/26.3.json"
+    },
+    {
+        "id": "26.2",
+        "file": "sources/data/modlists/26.2.json"
+    },
+    {
+        "id": "26.1.2",
+        "file": "sources/data/modlists/26.1.2.json"
+    },
+    {
+        "id": "1.21.11",
+        "file": "sources/data/modlists/1.21.11.json"
+    }
+]

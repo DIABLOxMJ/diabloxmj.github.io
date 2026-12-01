@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Tableur - CSS Vanilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-text: #ffffff;
+
+            --btn-save-bg: #16a34a;
+            --btn-save-hover: #15803d;
+
+            --t1-color: #3b82f6;
+            --t1-bg-light: #dbeafe;
+            --t1-text: #1e40af;
+
+            --t2-color: #22c55e;
+            --t2-bg-light: #dcfce3;
+            --t2-text: #166534;
+
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            
+            --pin: #eab308;
+            --pin-hover: #ca8a04;
+
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-surface-alt: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            
+            --btn-save-bg: #22c55e;
+            --btn-save-hover: #4ade80;
+
+            --t1-color: #60a5fa;
+            --t1-bg-light: #1e3a8a;
+            --t1-text: #bfdbfe;
+
+            --t2-color: #4ade80;
+            --t2-bg-light: #14532d;
+            --t2-text: #bbf7d0;
+            
+            --pin: #facc15;
+            --pin-hover: #eab308;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 1rem;
+            height: 100vh; /* Hauteur fixe à 100% de la fenêtre */
+            overflow: hidden; /* Empêche le scroll global */
+            display: flex;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* S'adapte à la hauteur dispo */
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: var(--primary-text);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0; /* Ne rétrécit pas */
+        }
+
+        .header h1 { font-size: 1.25rem; margin-bottom: 0.2rem; }
+        .header p { font-size: 0.8rem; opacity: 0.8; }
+
+        .header-controls { display: flex; gap: 1rem; align-items: center; }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-primary { background-color: rgba(255,255,255,0.2); color: white; }
+        .btn-primary:hover { background-color: rgba(255,255,255,0.3); }
+        .btn-icon { padding: 0.5rem; background: transparent; color: inherit; }
+        .btn-icon:hover { background-color: rgba(255,255,255,0.2); }
+
+        .panel {
+            background-color: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: none;
+            flex-shrink: 0;
+            max-height: 30%;
+            overflow-y: auto;
+        }
+        .panel.active { display: block; }
+
+        input {
+            font-family: inherit;
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .section-global {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .global-formula-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--bg-surface-alt);
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            margin-top: 0.5rem;
+        }
+        .global-formula-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            font-size: 1.15rem;
+            font-family: monospace;
+            padding: 0.2rem;
+        }
+        .result-display {
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            font-size: 1.15rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            flex: 1; /* Prend l'espace restant */
+            min-height: 0; /* Important pour Firefox/Chrome overflow */
+        }
+        @media (min-width: 768px) {
+            .tables-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .table-column {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            flex-shrink: 0;
+        }
+        .table-header h2 { font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+        .table-container {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            overflow-y: auto; /* SCROLL INTERNE ICI */
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background-color: var(--bg-surface);
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        /* La magie CSS pour remonter les éléments épinglés en haut de la liste Flexbox */
+        .row.pinned {
+            order: -1;
+            border-left: 3px solid var(--pin);
+            background-color: var(--bg-surface-alt);
+        }
+
+        .tag {
+            font-family: monospace;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: all;
+            margin-left: 0.25rem;
+        }
+        .tag.t1 { background-color: var(--t1-bg-light); color: var(--t1-text); }
+        .tag.t2 { background-color: var(--t2-bg-light); color: var(--t2-text); }
+
+        .input-title {
+            flex: 1;
+            border: none;
+            border-bottom: 1px dashed var(--border-color);
+            background: transparent;
+            min-width: 80px;
+        }
+        .input-value { width: 90px; text-align: right; font-family: monospace; }
+        .input-formula { flex: 1.5; font-family: monospace; min-width: 120px; }
+
+        .btn-icon-small {
+            background: transparent;
+            padding: 0.25rem;
+            color: var(--text-muted);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon-small:hover { background-color: rgba(0,0,0,0.05); }
+        .btn-delete:hover { color: var(--danger); }
+        .btn-pin { color: var(--border-color); }
+        .row.pinned .btn-pin { color: var(--pin); }
+        .btn-pin:hover { color: var(--pin-hover); }
+
+        .row-result {
+            background-color: var(--t2-bg-light);
+            color: var(--t2-text);
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .empty-state { text-align: center; color: var(--text-muted); padding: 2rem; font-style: italic; font-size: 0.875rem; }
+        .hidden { display: none !important; }
+
+        .tooltip-float {
+            position: fixed;
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 0.9rem;
+            display: none;
+            min-width: 200px;
+            transform: translate(-50%, 15px); /* Centré sous la souris */
+        }
+        
+        .tooltip-float .tt-formula {
+            font-family: monospace;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary);
+        }
+        
+        .tooltip-float .tt-vars {
+            list-style: none;
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+        }
+
+        .notifications { position: fixed; top: 1rem; right: 1rem; z-index: 10000; display: flex; flex-direction: column; gap: 0.5rem; }
+        .toast { background-color: var(--primary); color: white; padding: 0.75rem 1rem; border-radius: 4px; box-shadow: var(--shadow); opacity: 1; transition: opacity 0.3s; }
+        .toast.error { background-color: var(--danger); }
+        .toast.fade-out { opacity: 0; }
+        svg { width: 16px; height: 16px; }
+		
+		/* Modale d'aide */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: var(--bg-body); color: var(--text-color);
+            padding: 25px; border-radius: 10px; width: 500px; max-width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); position: relative;
+        }
+        .modal-content h2 { margin-top: 0; color: var(--primary); }
+        .modal-close { position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 20px; font-weight: bold; background: none; border: none; color: var(--text-color); }
+        .help-section { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .help-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .help-section h3 { margin: 0 0 5px 0; font-size: 16px; }
+        code { background: var(--bg-color); padding: 2px 6px; border-radius: 4px; color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Conteneur pour l'infobulle flottante -->
+    <div id="tooltip" class="tooltip-float">
+        <div class="tt-formula" id="tt-formula"></div>
+        <ul class="tt-vars" id="tt-vars"></ul>
+    </div>
+
+    <div class="notifications" id="notification-area"></div>
+
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Mini Tableur Local</h1>
+                <p>100% LocalStorage • Mode Sombre • Scroll optimisé</p>
+            </div>
+            <div class="header-controls">
+				<button id="helpBtn" class="btn-icon" title="Aide et formules">❓ Aide</button>
+                <button id="btn-theme" class="btn-icon" title="Basculer le thème">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+                <button id="btn-toggle-save" class="btn-primary">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                    Sauvegardes
+                </button>
+            </div>
+        </header>
+
+        <div id="save-panel" class="panel">
+            <h3 style="margin-bottom: 1rem;">Espace Local (Sauvegardé sur ce navigateur)</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; gap: 0.5rem; max-width: 400px;">
+                    <input type="text" id="workspace-name" placeholder="Nom du fichier..." style="flex: 1;">
+                    <button id="btn-save-workspace" style="background-color: var(--btn-save-bg); color: white;">Sauvegarder</button>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">Fichiers disponibles :</h4>
+                    <div id="saved-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+	
+	<div id="helpModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2>Guide des Formules</h2>
+            
+            <div class="help-section">
+                <h3>1. Pourcentage et valeur totale</h3>
+                <p>Calculer la valeur d'un pourcentage : <code>[T1V1] * (20 / 100)</code><br>
+                Ajouter un pourcentage (+20%) : <code>[T1V1] * 1.20</code></p>
+            </div>
+            <div class="help-section">
+                <h3>2. Réduction de prix (Soldes)</h3>
+                <p>Calculer un prix après -15% de réduction :<br> <code>[T1V1] * (1 - 15/100)</code> ou <code>[T1V1] * 0.85</code></p>
+            </div>
+            <div class="help-section">
+                <h3>3. Produit en croix (Règle de 3)</h3>
+                <p>Si A=[T1V1] donne B=[T1V2], combien donne C=[T1V3] ?<br> <code>([T1V2] * [T1V3]) / [T1V1]</code></p>
+            </div>
+            <div class="help-section">
+                <h3>4. Calcul de prix multiple</h3>
+                <p>Quantité 1 × Prix 1 + Quantité 2 × Prix 2 :<br> <code>([T1V1] * [T1V2]) + ([T1V3] * [T1V4])</code></p>
+            </div>
+        </div>
+    </div>
+
+        <div class="section-global">
+            <label style="font-weight: 600; font-size: 0.875rem;">Résultat Global (Formule Principale)</label>
+            <div class="global-formula-container">
+                <span style="font-weight: bold; color: var(--text-muted);">ƒx</span>
+                <input type="text" id="global-input" class="global-formula-input form-tooltip-target" placeholder="Ex: [T1V1] + ([T2V1] * 2)">
+                <div class="result-display" id="global-result">0</div>
+            </div>
+        </div>
+
+        <div class="tables-grid">
+            <!-- Tableau 1 : Valeurs -->
+            <div class="table-column">
+                <div class="table-header">
+                    <h2><span class="dot" style="background-color: var(--t1-color);"></span> Tableau 1 : Valeurs</h2>
+                    <button id="btn-add-t1" style="background-color: var(--t1-bg-light); color: var(--t1-text);">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Ajouter
+                    </button>
+                </div>
+                <div class="table-container" id="t1-container">
+                    <div id="t1-empty" class="empty-state">Aucune valeur. Ajoutez-en une.</div>
+                </div>
+            </div>
+
+            <!-- Tableau 2 : Formules -->
+            <div class="table-column">
+                <div class="table-header">
+                    <h2><span class="dot" style="background-color: var(--t2-color);"></span> Tableau 2 : Formules</h2>
+                    <button id="btn-add-t2" style="background-color: var(--t2-bg-light); color: var(--t2-text);">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Ajouter
+                    </button>
+                </div>
+                <div class="table-container" id="t2-container">
+                    <div id="t2-empty" class="empty-state">Aucune formule. Ajoutez-en une.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnTheme = document.getElementById('btn-theme');
+		
+		// Gestion de l'aide
+        const modal = document.getElementById("helpModal");
+        document.getElementById("helpBtn").onclick = () => modal.style.display = "flex";
+        document.getElementById("closeModal").onclick = () => modal.style.display = "none";
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
+        
+        // Récupérer le thème mémorisé ou défaut 'light'
+        let savedTheme = localStorage.getItem('mini-tableur-theme') || 'light';
+        let isDarkMode = savedTheme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+
+        btnTheme.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            const theme = isDarkMode ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('mini-tableur-theme', theme); // Mémorisation
+        });
+
+        /* --- ETAT DE L'APPLICATION --- */
+        let state = {
+            globalFormula: "",
+            table1: [
+                { id: "T1V1", title: "Revenus", value: 3000, pinned: false },
+                { id: "T1V2", title: "Dépenses", value: 1200, pinned: false }
+            ],
+            table2: [
+                { id: "T2V1", title: "Épargne", formula: "[T1V1] - [T1V2]", pinned: false }
+            ]
+        };
+
+        const t1Container = document.getElementById('t1-container');
+        const t2Container = document.getElementById('t2-container');
+        const globalInput = document.getElementById('global-input');
+        const globalResult = document.getElementById('global-result');
+        const tooltip = document.getElementById('tooltip');
+        
+        // Icônes SVG réutilisables
+        const iconPin = `<svg fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>`;
+        const iconDel = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
+
+        function resolveTag(tag, visited = new Set()) {
+            if (visited.has(tag)) return 0;
+            visited.add(tag);
+
+            const t1 = state.table1.find(i => `[${i.id}]` === tag);
+            if (t1) return Number(t1.value) || 0;
+
+            const t2 = state.table2.find(i => `[${i.id}]` === tag);
+            if (t2) return evaluateMath(t2.formula, new Set(visited));
+
+            return 0;
+        }
+
+        function evaluateMath(formula, visited = new Set()) {
+            if (!formula) return 0;
+            let expression = formula.replace(/\[T[12]V\d+\]/g, (match) => {
+                const val = resolveTag(match, visited);
+                return val >= 0 ? val : `(${val})`;
+            });
+            const safeStr = expression.replace(/[^0-9+\-*/().\s]/g, '');
+            if (!safeStr.trim()) return 0;
+
+            try {
+                const result = new Function(`"use strict"; return (${safeStr})`)();
+                if (isNaN(result) || !isFinite(result)) return 0;
+                return Math.round(result * 100) / 100;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function updateCalculations() {
+            state.table2.forEach(item => {
+                const res = evaluateMath(item.formula);
+                const el = document.getElementById(`res-${item.id}`);
+                if (el) el.textContent = res;
+            });
+            
+            state.globalFormula = globalInput.value;
+            globalResult.textContent = evaluateMath(state.globalFormula);
+        }
+
+        // Cherche le premier entier manquant (ex: si 1,2,4 présents -> retourne 3)
+        function getNextAvailableId(prefix, arrayData) {
+            const usedNumbers = arrayData
+                .map(item => parseInt(item.id.replace(prefix, ''))) // Extrait le chiffre après T1V ou T2V
+                .filter(num => !isNaN(num))
+                .sort((a, b) => a - b);
+            
+            let nextNum = 1;
+            for (let num of usedNumbers) {
+                if (num === nextNum) {
+                    nextNum++;
+                } else if (num > nextNum) {
+                    break; // On a trouvé un trou !
+                }
+            }
+            return `${prefix}${nextNum}`;
+        }
+
+        function checkEmptyStates() {
+            document.getElementById('t1-empty').classList.toggle('hidden', state.table1.length > 0);
+            document.getElementById('t2-empty').classList.toggle('hidden', state.table2.length > 0);
+        }
+
+        function renderT1() {
+            Array.from(t1Container.children).forEach(c => { if(c.id !== 't1-empty') c.remove(); });
+            state.table1.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `row ${item.pinned ? 'pinned' : ''}`;
+                div.innerHTML = `
+                    <button class="btn-icon-small btn-pin t1-pin" data-id="${item.id}" title="Épingler">${iconPin}</button>
+                    <button class="btn-icon-small btn-delete t1-del" data-id="${item.id}" title="Supprimer">${iconDel}</button>
+                    <span class="tag t1 copy-tag" title="Copier">[${item.id}]</span>
+                    <input type="text" class="input-title t1-title" data-id="${item.id}" value="${item.title}" placeholder="Titre">
+                    <input type="number" class="input-value t1-val" data-id="${item.id}" value="${item.value}">
+                `;
+                t1Container.appendChild(div);
+            });
+            checkEmptyStates();
+            updateCalculations();
+        }
+
+        function renderT2() {
+            Array.from(t2Container.children).forEach(c => { if(c.id !== 't2-empty') c.remove(); });
+            state.table2.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `row ${item.pinned ? 'pinned' : ''}`;
+                div.innerHTML = `
+                    <button class="btn-icon-small btn-pin t2-pin" data-id="${item.id}" title="Épingler">${iconPin}</button>
+                    <button class="btn-icon-small btn-delete t2-del" data-id="${item.id}" title="Supprimer">${iconDel}</button>
+                    <span class="tag t2 copy-tag" title="Copier">[${item.id}]</span>
+                    <input type="text" class="input-title t2-title" data-id="${item.id}" value="${item.title}" placeholder="Titre">
+                    <input type="text" class="input-formula t2-form form-tooltip-target" data-id="${item.id}" value="${item.formula}" placeholder="Ex: [T1V1] * 2">
+                    <div class="row-result" id="res-${item.id}">0</div>
+                `;
+                t2Container.appendChild(div);
+            });
+            checkEmptyStates();
+            updateCalculations();
+        }
+
+        function getTooltipContent(formulaStr) {
+            if (!formulaStr) return null;
+            const tags = formulaStr.match(/\[T[12]V\d+\]/g) || [];
+            if (tags.length === 0) return null; // Rien à afficher
+
+            const uniqueTags = [...new Set(tags)];
+            let replacedFormula = formulaStr;
+            let varsHtml = "";
+
+            uniqueTags.forEach(tag => {
+                const val = resolveTag(tag, new Set());
+                // Remplace tout (split/join) pour créer le calcul textuel
+                replacedFormula = replacedFormula.split(tag).join(val >= 0 ? val : `(${val})`);
+                
+                // Formater la classe de couleur selon T1 ou T2
+                const isT1 = tag.includes('T1');
+                const badgeColor = isT1 ? 'var(--t1-color)' : 'var(--t2-color)';
+                varsHtml += `<li><span style="color:${badgeColor}">${tag}</span> = <b>${val}</b></li>`;
+            });
+
+            return { replacedStr: replacedFormula, varsHtml };
+        }
+
+        function handleTooltip(e, formula) {
+            const content = getTooltipContent(formula);
+            if (!content) {
+                tooltip.style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('tt-formula').textContent = content.replacedStr;
+            document.getElementById('tt-vars').innerHTML = content.varsHtml;
+            tooltip.style.display = 'block';
+            
+            // Positionnement
+            const x = e.clientX;
+            const y = e.clientY;
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y + 20}px`; // Sous le curseur
+        }
+
+        // Écouteurs pour le Tooltip via délégation (capture globale sur body)
+        document.body.addEventListener('mousemove', (e) => {
+            if (e.target.classList.contains('form-tooltip-target')) {
+                // Focus sur input global ou input T2
+                const formula = e.target.value;
+                handleTooltip(e, formula);
+            } else {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        function notify(msg, isError = false) {
+            const area = document.getElementById('notification-area');
+            const toast = document.createElement('div');
+            toast.className = `toast ${isError ? 'error' : ''}`;
+            toast.textContent = msg;
+            area.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        document.body.addEventListener('click', (e) => {
+            if (e.target.classList.contains('copy-tag')) {
+                const txt = e.target.textContent;
+                const ta = document.createElement("textarea");
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); notify(`Copié : ${txt}`); } catch(err) {}
+                document.body.removeChild(ta);
+            }
+        });
+
+        globalInput.addEventListener('input', updateCalculations);
+
+        // Ajout avec "Smart ID"
+        document.getElementById('btn-add-t1').addEventListener('click', () => {
+            const newId = getNextAvailableId('T1V', state.table1);
+            state.table1.push({ id: newId, title: 'Nouveau', value: 0, pinned: false });
+            renderT1();
+        });
+        document.getElementById('btn-add-t2').addEventListener('click', () => {
+            const newId = getNextAvailableId('T2V', state.table2);
+            state.table2.push({ id: newId, title: 'Nouveau', formula: '', pinned: false });
+            renderT2();
+        });
+
+        // Event Delegation pour Tableau 1
+        t1Container.addEventListener('input', e => {
+            const item = state.table1.find(i => i.id === e.target.dataset.id);
+            if (!item) return;
+            if (e.target.classList.contains('t1-val')) { item.value = parseFloat(e.target.value) || 0; updateCalculations(); }
+            else if (e.target.classList.contains('t1-title')) { item.title = e.target.value; }
+        });
+        t1Container.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.classList.contains('t1-del')) {
+                state.table1 = state.table1.filter(i => i.id !== btn.dataset.id);
+                renderT1();
+            } else if (btn.classList.contains('t1-pin')) {
+                const item = state.table1.find(i => i.id === btn.dataset.id);
+                item.pinned = !item.pinned;
+                renderT1();
+            }
+        });
+
+        // Event Delegation pour Tableau 2
+        t2Container.addEventListener('input', e => {
+            const item = state.table2.find(i => i.id === e.target.dataset.id);
+            if (!item) return;
+            if (e.target.classList.contains('t2-form')) { item.formula = e.target.value; updateCalculations(); }
+            else if (e.target.classList.contains('t2-title')) { item.title = e.target.value; }
+        });
+        t2Container.addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.classList.contains('t2-del')) {
+                state.table2 = state.table2.filter(i => i.id !== btn.dataset.id);
+                renderT2();
+            } else if (btn.classList.contains('t2-pin')) {
+                const item = state.table2.find(i => i.id === btn.dataset.id);
+                item.pinned = !item.pinned;
+                renderT2();
+            }
+        });
+
+        const STORAGE_KEY = 'mini-tableur-workspaces';
+
+        function getStoredWorkspaces() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } 
+            catch(e) { return {}; }
+        }
+
+        function saveWorkspaces(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        document.getElementById('btn-toggle-save').addEventListener('click', () => {
+            document.getElementById('save-panel').classList.toggle('active');
+            renderSavedList();
+        });
+
+        document.getElementById('btn-save-workspace').addEventListener('click', () => {
+            const nameInput = document.getElementById('workspace-name');
+            const name = nameInput.value.trim();
+            if (!name) { notify("Veuillez entrer un nom", true); return; }
+
+            const workspaces = getStoredWorkspaces();
+            state.globalFormula = globalInput.value;
+            workspaces[name] = {
+                stateData: state,
+                date: new Date().toLocaleString()
+            };
+            saveWorkspaces(workspaces);
+            notify(`"${name}" sauvegardé localement !`);
+            nameInput.value = '';
+            renderSavedList();
+        });
+
+        function renderSavedList() {
+            const listDiv = document.getElementById('saved-list');
+            const workspaces = getStoredWorkspaces();
+            const keys = Object.keys(workspaces);
+
+            if (keys.length === 0) {
+                listDiv.innerHTML = '<span style="color:var(--text-muted); font-style:italic;">Aucune sauvegarde sur ce navigateur.</span>';
+                return;
+            }
+
+            listDiv.innerHTML = '';
+            keys.forEach(name => {
+                const date = workspaces[name].date;
+                const div = document.createElement('div');
+                div.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:0.5rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:4px;";
+                div.innerHTML = `
+                    <div>
+                        <strong style="display:block;">${name}</strong>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">${date}</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button class="btn-load" data-name="${name}" style="background:var(--primary); color:white; padding:0.3rem 0.5rem; font-size:0.75rem;">Charger</button>
+                        <button class="btn-del-file" data-name="${name}" style="background:var(--danger); color:white; padding:0.3rem 0.5rem; font-size:0.75rem;">✕</button>
+                    </div>
+                `;
+                listDiv.appendChild(div);
+            });
+
+            // Boutons de la liste
+            listDiv.querySelectorAll('.btn-load').forEach(b => {
+                b.addEventListener('click', e => {
+                    const wsName = e.target.dataset.name;
+                    const wsData = getStoredWorkspaces()[wsName];
+                    if(wsData) {
+                        state = JSON.parse(JSON.stringify(wsData.stateData)); // Clone profond
+                        globalInput.value = state.globalFormula || "";
+                        renderT1(); renderT2();
+                        notify(`Espace "${wsName}" chargé`);
+                        document.getElementById('save-panel').classList.remove('active');
+                    }
+                });
+            });
+
+            listDiv.querySelectorAll('.btn-del-file').forEach(b => {
+                b.addEventListener('click', e => {
+                    const wsName = e.target.dataset.name;
+                    if(confirm(`Supprimer la sauvegarde "${wsName}" ?`)) {
+                        const ws = getStoredWorkspaces();
+                        delete ws[wsName];
+                        saveWorkspaces(ws);
+                        notify(`Sauvegarde supprimée`);
+                        renderSavedList();
+                    }
+                });
+            });
+        }
+
+        // Initialisation de départ
+        globalInput.value = state.globalFormula;
+        renderT1();
+        renderT2();
+
+    </script>
+</body>
+</html>

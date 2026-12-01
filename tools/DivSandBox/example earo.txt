@@ -1,0 +1,237 @@
+< --- LITE --->
+
+<div class="glass-container">
+	<div class="glass-overlay"></div>
+	<div class="container">
+		<p>Title</p>
+	</div>
+</div>
+
+
+:root {
+	--lg-bg-color: rgba(255, 255, 255, 0.25);
+	--lg-highlight: rgba(255, 255, 255, 0.75);
+	--lg-text: #ffffff;
+	--lg-hover-glow: rgba(255, 255, 255, 0.4);
+	--lg-red: #fb4268;
+	--lg-grey: #5b5b5b;
+}
+
+/* ========== BASE LAYOUT ========== */
+body {
+	margin: 0;
+	padding: 2rem 0;
+	min-height: calc(100vh - 4rem);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-family: sans-serif;
+	background: url("https://images.unsplash.com/photo-1551384963-cccb0b7ed94b?q=80&w=3247&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+	center/cover;
+	animation: bg-move 5s ease-in-out infinite alternate;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+	width: 500px;
+	height: 250px;
+	display: flex;
+	align-items: left;
+	justify-content: left;
+}
+
+/* ========== GLASS CONTAINER ========== */
+.glass-container {
+	position: relative;
+	display: flex;
+	cursor: pointer;
+	background: transparent;
+	border-radius: 2rem;
+	overflow: hidden;
+	box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.glass-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: var(--lg-bg-color);
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+	overflow: hidden;
+	box-shadow: inset 1px 1px 0 var(--lg-highlight),
+	inset 0 0 5px var(--lg-highlight);
+}
+
+.container p {
+	margin: 20px;
+  font-size: 3rem;
+	font-weight: 600;
+	color: var(--lg-text);
+  
+}
+
+< --- ------- --->
+< --- ------- --->
+< --- ------- --->
+< --- DEFAULT --->
+< --- ------- --->
+< --- ------- --->
+< --- ------- --->
+
+<div class="container container--inline">
+	<div class="glass-container glass-container--rounded glass-container--large">
+		<div class="glass-filter"></div>
+		<div class="glass-overlay"></div>
+		<div class="glass-specular"></div>
+		<div class="glass-content glass-content--inline"></div>
+		<div class="container">
+			<div class="glass-container">
+				<div class="glass-filter"></div>
+				<div class="glass-overlay"></div>
+				<div class="glass-specular">
+					<!-- SVG FILTER DEFINITION -->
+					<svg style="display: none">
+						<filter id="lg-dist" x="0%" y="0%" width="100%" height="100%">
+						<feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+						<feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+						<feDisplacementMap in="SourceGraphic" in2="blurred" scale="70" xChannelSelector="R" yChannelSelector="G" />
+						</filter>
+					</svg>
+		    		<p>Title</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+		
+:root {
+	--lg-bg-color: rgba(255, 255, 255, 0.25);
+	--lg-highlight: rgba(255, 255, 255, 0.75);
+	--lg-text: #ffffff;
+	--lg-hover-glow: rgba(255, 255, 255, 0.4);
+	--lg-red: #fb4268;
+	--lg-grey: #5b5b5b;
+}
+
+/* ========== BASE LAYOUT ========== */
+body {
+	margin: 0;
+	padding: 2rem 0;
+	min-height: calc(100vh - 4rem);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-family: sans-serif;
+	background: url("https://images.unsplash.com/photo-1551384963-cccb0b7ed94b?q=80&w=3247&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+	center/cover;
+	animation: bg-move 5s ease-in-out infinite alternate;
+}
+
+@keyframes bg-move {
+	from {background-position: center center;}
+	to {background-position: center top;}
+}
+
+/* ========== CONTAINER ========== */
+.container {
+	width: 500px;
+	height: 250px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.container--inline {
+	flex-direction: row;
+}
+
+/* ========== GLASS CONTAINER ========== */
+.glass-container {
+	position: relative;
+	display: flex;
+	font-weight: 600;
+	color: var(--lg-text);
+	cursor: pointer;
+	background: transparent;
+	border-radius: 2rem;
+	overflow: hidden;
+	box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.glass-container--large {
+	min-width: 32rem;
+}
+
+/* ========== GLASS LAYERS ========== */
+.glass-filter {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	backdrop-filter: blur(0px);
+	filter: url(#lg-dist);
+	isolation: isolate;
+}
+
+.glass-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: var(--lg-bg-color);
+}
+
+.glass-specular {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+	overflow: hidden;
+	box-shadow: inset 1px 1px 0 var(--lg-highlight),
+	inset 0 0 5px var(--lg-highlight);
+}
+
+.glass-specular p {
+	margin: 20px;
+  font-size: 3rem;
+  color: #000;
+}
+
+.glass-content {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 1rem 1.5rem 0.9rem;
+}
+
+.glass-content--inline {
+	padding: 0.25rem 2rem 0.25rem 0.75rem;
+	flex: 1 1 auto;
+	justify-content: space-between;
+}
+
+/* ========== ICONS AND IMAGES ========== */
+.glass-content a {
+	display: inline-block;
+	position: relative;
+	padding: 1px;
+	border-radius: 1.2rem;
+}
+
+.glass-content a img {
+	display: block;
+	width: 75px;
+	transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.glass-content a img:hover {
+	transform: scale(0.95);
+}

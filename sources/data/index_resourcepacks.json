@@ -1,0 +1,135 @@
+[
+	{
+		"id": "Faithful",
+		"name": "Faithful_Legacy",
+		"title": "Faithful Legacy",
+		"description": "Le pack de textures a été créé à l'origine par <var01> en 2010.<br>⚠ Ce pack n'est pas affilié à l'équipe Faithful, ce pack a été créé pour mon confort personnel et n'est pas destiné à être rendu public.",
+		"ico": "sources/img/packs/faithful_legacy/faithful_logo.png",
+		"banner": "sources/img/packs/faithful_legacy/faithful_banner.png",
+		"folder": "packs/Faithful_Legacy",
+		"sourceCreator": "Vattic",
+		"sourceLink": "https://faithfulpack.net/",
+		"screen": {
+			"1": "sources/img/packs/faithful_legacy/faithful_screen_1.png",
+			"2": "sources/img/packs/faithful_legacy/faithful_screen_2.png",
+			"3": "sources/img/packs/faithful_legacy/faithful_screen_3.png",
+			"4": "sources/img/packs/faithful_legacy/faithful_screen_4.png"
+		},
+		"list": {
+			"93": {
+				"version": "26.3",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_26.3.zip"
+			},
+			"94": {
+				"version": "26.2",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_26.2.zip"
+			},
+			"95": {
+				"version": "26.1.2",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_26.1.2.zip"
+			},
+			"96": {
+				"version": "1.21.11",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_1.21.11.zip"
+			},
+			"97": {
+				"version": "1.21",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_1.21.zip"
+			},
+			"98": {
+				"version": "1.20.1",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_1.20.1.zip"
+			},
+			"99": {
+				"version": "1.18.2",
+				"download": "packs/Faithful_Legacy/Faithful_Legacy_1.18.2.zip"
+			}
+		}
+	},
+	{
+		"id": "Beta",
+		"name": "Beta_Legacy",
+		"title": "Beta Legacy",
+		"description": "Le pack de textures a pour but de reproduire les textures et son de Minecraft Beta.",
+		"ico": "sources/img/packs/beta_legacy/beta_logo.png",
+		"banner": "sources/img/packs/beta_legacy/beta_banner.png",
+		"folder": "packs/Beta_Legacy",
+		"screen": {
+			"1": "sources/img/packs/beta_legacy/beta_screen_1.png",
+			"2": "sources/img/packs/beta_legacy/beta_screen_2.png",
+			"3": "sources/img/packs/beta_legacy/beta_screen_3.png",
+			"4": "sources/img/packs/beta_legacy/beta_screen_4.png"
+		},
+		"list": {
+			"93": {
+				"version": "26.3",
+				"download": "packs/Beta_Legacy/Beta_Legacy_26.3.zip"
+			},
+			"94": {
+				"version": "26.2",
+				"download": "packs/Beta_Legacy/Beta_Legacy_26.2.zip"
+			},
+			"95": {
+				"version": "26.1.2",
+				"download": "packs/Beta_Legacy/Beta_Legacy_26.1.2.zip"
+			},
+			"96": {
+				"version": "1.21.11",
+				"download": "packs/Beta_Legacy/Beta_Legacy_1.21.11.zip"
+			},
+			"97": {
+				"version": "1.20.1",
+				"download": "packs/Beta_Legacy/Beta_Legacy_1.20.1.zip"
+			},
+			"98": {
+				"version": "1.18.2",
+				"download": "packs/Beta_Legacy/Beta_Legacy_1.18.2.zip"
+			},
+			"99": {
+				"version": "b1.7.3",
+				"download": "packs/Beta_Legacy/Beta_Legacy_b1.7.3.zip"
+			}
+		}
+	},
+	{
+		"id": "Alpha",
+		"name": "Alpha_Legacy",
+		"title": "Alpha Legacy",
+		"description": "Le pack de textures a pour but de reproduire les textures et son de Minecraft Alpha.",
+		"ico": "sources/img/packs/alpha_legacy/alpha_logo.png",
+		"banner": "sources/img/packs/alpha_legacy/alpha_banner.png",
+		"folder": "packs/Alpha_Legacy",
+		"screen": {
+			"1": "sources/img/packs/alpha_legacy/alpha_screen_1.png",
+			"2": "sources/img/packs/alpha_legacy/alpha_screen_2.png",
+			"3": "sources/img/packs/alpha_legacy/alpha_screen_3.png",
+			"4": "sources/img/packs/alpha_legacy/alpha_screen_4.png"
+		},
+		"list": {
+			"94": {
+				"version": "26.3",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_26.3.zip"
+			},
+			"95": {
+				"version": "26.2",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_26.2.zip"
+			},
+			"96": {
+				"version": "26.1.2",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_26.1.2.zip"
+			},
+			"97": {
+				"version": "1.21.11",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_1.21.11.zip"
+			},
+			"98": {
+				"version": "1.20.1",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_1.20.1.zip"
+			},
+			"99": {
+				"version": "1.18.2",
+				"download": "packs/Alpha_Legacy/Alpha_Legacy_1.18.2.zip"
+			}
+		}
+	}
+]

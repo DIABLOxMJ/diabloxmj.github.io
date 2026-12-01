@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" type="image/x-icon" href="./icon.ico">
+		<title>Div SandBox</title>
+
+		<!-- PrismJS CSS : Thème & Numéros de lignes -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrownight.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+
+		<style>
+			:root {
+				--bg-color: #202025;
+				--panel-bg: #1e1e24;
+				--accent-color: #6366f1;
+				--accent-hover: #4f46e5;
+				--text-color: #e4e4e7;
+				--border-color: #27272a;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+				background-color: var(--bg-color);
+				color: var(--text-color);
+				height: 100vh;
+				overflow: hidden;
+			}
+
+			main {
+				height: 100%;
+			}
+
+			.frame {
+				display: flex;
+				height: 100vh;
+				width: 100vw;
+			}
+
+			.frame-code {
+				display: flex;
+				flex-direction: column;
+				width: 45%;
+				min-width: 250px;
+				background-color: var(--panel-bg);
+				padding: 1rem;
+				gap: 1rem;
+			}
+
+			.control {
+				display: flex;
+				justify-content: flex-end;
+			}
+
+			.btn-refresh {
+				background-color: var(--accent-color);
+				color: #fff;
+				border: none;
+				padding: 0.6rem 1.2rem;
+				border-radius: 6px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background-color 0.2s ease;
+			}
+
+			.btn-refresh:hover {
+				background-color: var(--accent-hover);
+			}
+
+			.block-code {
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+				gap: 0.5rem;
+				min-height: 0;
+			}
+
+			.block-code p {
+				font-size: 0.85rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: #a1a1aa;
+			}
+
+			.frame-result {
+				flex: 1;
+				height: 100%;
+				position: relative;
+				background-color: #ffffff;
+			}
+
+			.sandbox {
+				width: 100%;
+				height: 100%;
+				border: none;
+				display: block;
+			}
+
+			.sandbox.no-pointer {
+				pointer-events: none;
+			}
+
+			/* Séparateur pour redimensionner */
+			.resizer {
+				width: 6px;
+				background-color: var(--border-color);
+				cursor: col-resize;
+				transition: background-color 0.2s ease;
+				user-select: none;
+			}
+
+			.resizer:hover, .resizer.dragging {
+				background-color: var(--accent-color);
+			}
+
+			/* --- Système d'overlay d'éditeur de code --- */
+			.editor-container {
+				position: relative;
+				flex: 1;
+				background-color: #1d1f21;
+				border: 1px solid var(--border-color);
+				border-radius: 6px;
+				overflow: hidden;
+			}
+
+			.editor-container:focus-within {
+				border-color: var(--accent-color);
+			}
+
+			/* Règle stricte d'alignement pour le textarea et le bloc pre */
+			.editor-textarea, .editor-container pre {
+				font-family: 'Fira Code', Consolas, Monaco, 'Andale Mono', monospace !important;
+				font-size: 14px !important;
+				line-height: 1.5 !important;
+				padding: 10px 10px 10px 3.8em !important;
+				margin: 0 !important;
+				border: none !important;
+				tab-size: 2 !important;
+				white-space: pre-wrap !important;
+				word-spacing: normal !important;
+				word-break: break-word !important;
+				overflow-x: hidden;
+			}
+
+			.editor-textarea {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: transparent !important;
+				color: white !important;
+				caret-color: #ffffff;
+				resize: none;
+				outline: none;
+				z-index: 2;
+				overflow: auto;
+			}
+
+			.editor-container pre {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				z-index: 1;
+				pointer-events: none;
+				overflow: hidden;
+				background: transparent !important;
+			}
+
+			.line-numbers .line-numbers-rows {
+				border-right: 1px solid #2d2d2d !important;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<section class="frame">
+				<section class="frame-code">
+					<div class="control">
+						<button class="btn-refresh" id="btn-refresh">Actualiser</button>
+					</div>
+
+					<div class="block-code">
+						<p>Zone de code : HTML</p>
+						<div class="editor-container">
+							<textarea class="editor-textarea" id="html-input" spellcheck="false" placeholder="<h1>Mon titre</h1>"></textarea>
+							<pre class="line-numbers"><code id="html-highlight" class="language-html"></code></pre>
+						</div>
+					</div>
+
+					<div class="block-code">
+						<p>Zone de code : CSS</p>
+						<div class="editor-container">
+							<textarea class="editor-textarea" id="css-input" spellcheck="false" placeholder="h1 { color: red; }"></textarea>
+							<pre class="line-numbers"><code id="css-highlight" class="language-css"></code></pre>
+						</div>
+					</div>
+				</section>
+
+				<div class="resizer" id="resizer"></div>
+
+				<section class="frame-result">
+					<iframe class="sandbox" id="sandbox"></iframe>
+				</section>
+			</section>
+		</main>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+		<!-- Ajout du support pour le CSS -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+
+		<script>
+			const htmlInput = document.getElementById('html-input');
+			const cssInput = document.getElementById('css-input');
+			const htmlHighlight = document.getElementById('html-highlight');
+			const cssHighlight = document.getElementById('css-highlight');
+			const sandbox = document.getElementById('sandbox');
+			const refreshBtn = document.getElementById('btn-refresh');
+			const frameCode = document.querySelector('.frame-code');
+			const resizer = document.getElementById('resizer');
+			const frame = document.querySelector('.frame');
+
+			// Mise à jour de l'iframe de prévisualisation
+			function updateSandbox() {
+				const htmlContent = htmlInput.value;
+				const cssContent = cssInput.value;
+
+				sandbox.srcdoc = `
+					<!DOCTYPE html>
+					<html>
+						<head>
+							<style>${cssContent}</style>
+						</head>
+						<body>${htmlContent}</body>
+					</html>
+				`;
+			}
+
+			// Mise à jour de la coloration syntaxique et des numéros de ligne
+			function updateHighlight(input, highlightElement) {
+	//			let text = input.value;
+	//			if (text.endsWith("\n")) text += " ";
+						
+				// Échappement des caractères HTML pour autoriser la coloration
+	//			highlightElement.innerHTML = text
+	//				.replace(/&/g, "&amp;")
+	//				.replace(/</g, "&lt;")
+	//				.replace(/>/g, "&gt;");
+						
+	//			Prism.highlightElement(highlightElement);
+	//					
+	//			const preElement = highlightElement.parentElement;
+	//			if (Prism.plugins && Prism.plugins.lineNumbers) {
+	//				Prism.plugins.lineNumbers.resize(preElement);
+	//			}
+			}
+
+			// Synchronisation du scroll
+			function syncScroll(input, highlightElement) {
+				const preElement = highlightElement.parentElement;
+				preElement.scrollTop = input.scrollTop;
+				preElement.scrollLeft = input.scrollLeft;
+			}
+
+			// Traitement de la touche Tabulation
+			function handleTabKey(e) {
+				if (e.key === 'Tab') {
+					e.preventDefault();
+					const start = this.selectionStart;
+					const end = this.selectionEnd;
+					const tabCharacter = '  '; // 2 espaces
+
+					this.value = this.value.substring(0, start) + tabCharacter + this.value.substring(end);
+					this.selectionStart = this.selectionEnd = start + tabCharacter.length;
+
+					// Déclenche l'événement input pour mettre à jour la coloration et la sandbox
+					this.dispatchEvent(new Event('input'));
+				}
+			}
+
+			// Écouteurs pour la zone HTML
+			htmlInput.addEventListener('input', () => {
+				updateHighlight(htmlInput, htmlHighlight);
+				updateSandbox();
+			});
+			htmlInput.addEventListener('scroll', () => syncScroll(htmlInput, htmlHighlight));
+			htmlInput.addEventListener('keydown', handleTabKey);
+
+			// Écouteurs pour la zone CSS
+			cssInput.addEventListener('input', () => {
+				updateHighlight(cssInput, cssHighlight);
+				updateSandbox();
+			});
+			cssInput.addEventListener('scroll', () => syncScroll(cssInput, cssHighlight));
+			cssInput.addEventListener('keydown', handleTabKey);
+
+			// Bouton d'actualisation manuelle
+			refreshBtn.addEventListener('click', updateSandbox);
+
+			// --- Redimensionnement avec le Resizer ---
+			let isResizing = false;
+
+			resizer.addEventListener('mousedown', () => {
+				isResizing = true;
+				resizer.classList.add('dragging');
+				sandbox.classList.add('no-pointer');
+				document.body.style.cursor = 'col-resize';
+				document.body.style.userSelect = 'none';
+			});
+
+			document.addEventListener('mousemove', (e) => {
+				if (!isResizing) return;
+				const frameWidth = frame.getBoundingClientRect().width;
+				let newWidthPercent = (e.clientX / frameWidth) * 100;
+
+				if (newWidthPercent < 0) newWidthPercent = 0;
+				if (newWidthPercent > 75) newWidthPercent = 75;
+
+				frameCode.style.width = `${newWidthPercent}%`;
+			});
+
+			document.addEventListener('mouseup', () => {
+				if (isResizing) {
+					isResizing = false;
+					resizer.classList.remove('dragging');
+					sandbox.classList.remove('no-pointer');
+					document.body.style.cursor = '';
+					document.body.style.userSelect = '';
+				}
+			});
+
+			// Initialisation au chargement
+			updateHighlight(htmlInput, htmlHighlight);
+			updateHighlight(cssInput, cssHighlight);
+			updateSandbox();
+		</script>
+	</body>
+</html>

@@ -4,7 +4,7 @@ import hashlib
 
 BASE_DIR_SCRIPT = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(BASE_DIR_SCRIPT)
-NEXT_DIR = os.path.join(BASE_DIR, "Pack (Next)", "assets")
+NEXT_DIR = os.path.join(BASE_DIR, "Pack (Default)", "assets")
 MAIN_DIR = os.path.join(BASE_DIR, "Pack (Main)", "assets")
 OUTPUT_DIR = os.path.join(BASE_DIR, "IndexData")
 

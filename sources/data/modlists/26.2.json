@@ -7,7 +7,7 @@
             "link": "https://modrinth.com/mod/fabric-api",
             "mod_version": "v0.156.0",
             "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3gT0I5vt/fabric-api-0.156.0%2B26.2.jar",
-            "Dependant": {}
+            "required": {}
         },
         "sodium": {
             "img": "https://cdn.modrinth.com/data/AANobbMI/295862f4724dc3f78df3447ad6072b2dcd3ef0c9_96.webp",
@@ -16,7 +16,7 @@
             "link": "https://modrinth.com/mod/sodium",
             "mod_version": "v0.9.1",
             "download": "https://cdn.modrinth.com/data/AANobbMI/versions/vf7UgZpC/sodium-fabric-0.9.1%2Bmc26.1.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -30,7 +30,7 @@
             "link": "https://modrinth.com/mod/sodium-extra",
             "mod_version": "v0.9.3",
             "download": "https://cdn.modrinth.com/data/PtjYWJkn/versions/Fu02wj4x/sodium-extra-fabric-0.9.3%2Bmc26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -48,7 +48,7 @@
             "link": "https://modrinth.com/mod/lithium",
             "mod_version": "v0.25.2",
             "download": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/UPNexAfy/lithium-fabric-0.25.2%2Bmc26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -62,7 +62,7 @@
             "link": "https://modrinth.com/mod/iris",
             "mod_version": "v1.11.2",
             "download": "https://cdn.modrinth.com/data/YL57xq9U/versions/oaD6KQls/iris-fabric-1.11.2%2Bmc26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -80,7 +80,7 @@
             "link": "https://modrinth.com/mod/voxy",
             "mod_version": "v0.2.18-beta",
             "download": "https://cdn.modrinth.com/data/fxxUqruK/versions/zZX86mbc/voxy-0.2.18-beta.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -102,7 +102,7 @@
             "link": "https://modrinth.com/plugin/worldedit",
             "mod_version": "v7.4.4",
             "download": "https://cdn.modrinth.com/data/1u6JkXh5/versions/j2w3GmPv/worldedit-mod-7.4.4.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -116,7 +116,7 @@
             "link": "https://modrinth.com/mod/ferrite-core",
             "mod_version": "v9.0.0",
             "download": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -130,7 +130,7 @@
             "link": "https://modrinth.com/mod/placeholder-api",
             "mod_version": "v3.1.0-beta.1",
             "download": "https://cdn.modrinth.com/data/eXts2L7r/versions/NDqH16LT/placeholder-api-3.1.0-beta.1%2B26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -144,7 +144,7 @@
             "link": "https://modrinth.com/mod/modmenu",
             "mod_version": "v21.0.1",
             "download": "https://cdn.modrinth.com/data/mOgUt4GM/versions/njXb639R/modmenu-20.0.1.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -162,7 +162,7 @@
             "link": "https://modrinth.com/mod/shulkerboxtooltip",
             "mod_version": "v5.4.0",
             "download": "https://cdn.modrinth.com/data/2M01OLQq/versions/IHUNStdu/shulkerboxtooltip-fabric-5.4.0%2B26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -180,7 +180,7 @@
             "link": "https://modrinth.com/mod/freecam",
             "mod_version": "v1.4.1-beta.2",
             "download": "https://cdn.modrinth.com/data/XeEZ3fK2/versions/rg9lYf6c/freecam-fabric-1.4.1-beta.2%2Bmc26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -198,7 +198,7 @@
             "link": "https://modrinth.com/mod/mouse-tweaks",
             "mod_version": "v2.31",
             "download": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/jOiTBIaB/MouseTweaks-fabric-mc26.2-2.31.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -216,7 +216,7 @@
             "link": "https://modrinth.com/mod/balm",
             "mod_version": "v26.2.0.4",
             "download": "https://cdn.modrinth.com/data/MBAkmtvl/versions/L6soNs6H/balm-fabric-26.2-26.2.0.4.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -224,13 +224,13 @@
             }
         },
         "craftingtweaks": {
-            "img": "https://cdn.modrinth.com/data/DMu0oBKf/e0ba8860a4352911234e3c8f6e5118ba652f5fc8_96.webp",
+            "img": "https://cdn.modrinth.com/data/DMu0oBKf/32bc48587e2c1b0457698a9f4f9ecf3bbda6b42b.png",
             "title": "Crafting Tweaks",
             "description": "Apportes trois nouveaux boutons à côté de la zone de fabrication pour simplifier ça gestion.",
             "link": "https://modrinth.com/mod/crafting-tweaks",
             "mod_version": "v26.2.0.2",
             "download": "https://cdn.modrinth.com/data/DMu0oBKf/versions/L8AL817i/craftingtweaks-fabric-26.2-26.2.0.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -248,7 +248,7 @@
             "link": "https://modrinth.com/mod/cloth-config",
             "mod_version": "v26.2.155",
             "download": "https://cdn.modrinth.com/data/9s6osm5g/versions/Nv3xnWXd/cloth-config-26.2.155.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -262,7 +262,7 @@
             "link": "https://modrinth.com/mod/betterf3",
             "mod_version": "v19.0.0",
             "download": "https://cdn.modrinth.com/data/8shC1gFX/versions/6zNdg01Z/BetterF3-19.0.0-Fabric-26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -284,7 +284,7 @@
             "link": "https://modrinth.com/mod/tcdcommons",
             "mod_version": "v5.5.4",
             "download": "https://cdn.modrinth.com/data/Eldc1g37/versions/6YYTlCvO/tcdcommons-5.5.4%2Bfn-26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -298,7 +298,7 @@
             "link": "https://modrinth.com/mod/better-stats",
             "mod_version": "v5.5.4",
             "download": "https://cdn.modrinth.com/data/n6PXGAoM/versions/Qn69b7mm/betterstats-5.5.4%2Bfn-26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -316,7 +316,7 @@
             "link": "https://modrinth.com/mod/collective",
             "mod_version": "v8.39",
             "download": "https://cdn.modrinth.com/data/e0M1UDsY/versions/M75JwjyS/collective-26.2.0-8.39.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -330,7 +330,7 @@
             "link": "https://modrinth.com/mod/full-brightness-toggle",
             "mod_version": "v4.5",
             "download": "https://cdn.modrinth.com/data/aEK1KhsC/versions/iPOhXB6m/fullbrightnesstoggle-26.2.0-4.5.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -342,13 +342,13 @@
             }
         },
         "noendermangrief": {
-            "img": "https://cdn.modrinth.com/data/ss02V75k/f3792ed72df871aa36dcd189128c31f7ab07ba2f_96.webp",
+            "img": "https://cdn.modrinth.com/data/ss02V75k/c4bca89b167577b44cfc450ac0c89fdbbdbc1dad.png",
             "title": "No Enderman Grief",
             "description": "Empêchez les endermen de récupérer les blocs du monde.",
             "link": "https://modrinth.com/datapack/no-enderman-grief",
             "mod_version": "v3.0.6",
             "download": "https://cdn.modrinth.com/data/ss02V75k/versions/kidbxS5q/no-enderman-grief-v3.0.6.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -362,7 +362,7 @@
             "link": "https://modrinth.com/mod/xaeros-world-map",
             "mod_version": "v1.44.2",
             "download": "https://cdn.modrinth.com/data/NcUtCpym/versions/NzjI8AbM/xaeroworldmap-fabric-26.2-1.44.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -376,7 +376,7 @@
             "link": "https://modrinth.com/mod/xaeros-minimap",
             "mod_version": "v26.4.2",
             "download": "https://cdn.modrinth.com/data/1bokaNcj/versions/W7vHFz3T/xaerominimap-fabric-26.2-26.4.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -390,7 +390,7 @@
             "link": "https://modrinth.com/mod/jei",
             "mod_version": "v30.15.0.104",
             "download": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/nQtNNzUG/jei-26.2-fabric-30.15.0.104.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -404,7 +404,7 @@
             "link": "https://modrinth.com/mod/rrls",
             "mod_version": "v5.2.7",
             "download": "https://cdn.modrinth.com/data/ZP7xHXtw/versions/MDNaKmgK/rrls-5.2.7%2Bmc.26.2.jar",
-            "Dependant": {
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"

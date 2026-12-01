@@ -6,7 +6,7 @@
             "description": "Envie de tout avoir sans passer par chaque fichier, prenez le pack tout en un.",
             "mod_version": "v1.0",
             "download": "../packs/Bundle_Mods/diabloxmj_bundle_1.21.11.zip",
-            "Dependant": {}
+            "required": {}
         },
         "mybundlemodpack": {
             "img": "../sources/img/mybundle.png",
@@ -14,7 +14,7 @@
             "description": "Ce Modpack contient les mods utilisés (Ce qui ne sont pas mentionner en dessous).",
             "mod_version": "v1.1",
             "download": "../packs/Bundle_Mods/custom_bundle_1.21.11.zip",
-            "Dependant": {}
+            "required": {}
         }
     }
 ]

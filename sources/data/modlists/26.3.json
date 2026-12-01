@@ -5,18 +5,18 @@
             "title": "Fabric API",
             "description": "L'API principale utilisée pour faire fonctionner Fabric est celle des mods.",
             "link": "https://modrinth.com/mod/fabric-api",
-            "mod_version": "v0.155.2",
-            "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uLkEd5dr/fabric-api-0.155.2%2B26.1.2.jar",
-            "Dependant": {}
+            "mod_version": "v0.162.0",
+            "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/v2j28coa/fabric-api-0.162.0%2B26.3.jar",
+            "required": {}
         },
         "sodium": {
             "img": "https://cdn.modrinth.com/data/AANobbMI/295862f4724dc3f78df3447ad6072b2dcd3ef0c9_96.webp",
             "title": "Sodium",
             "description": "Sodium est un puissant moteur de rendu pour Minecraft qui améliore considérablement la fréquence d'images et les micro-saccades.",
             "link": "https://modrinth.com/mod/sodium",
-            "mod_version": "v0.9.1",
-            "download": "https://cdn.modrinth.com/data/AANobbMI/versions/vf7UgZpC/sodium-fabric-0.9.1%2Bmc26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v0.9.4-beta2",
+            "download": "https://cdn.modrinth.com/data/AANobbMI/versions/RlRgB5qP/sodium-fabric-0.9.3-beta.2%2Bmc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -28,9 +28,9 @@
             "title": "Sodium Extra",
             "description": "Un module complémentaire pour Sodium qui ajoute des fonctionnalités qui n'ont rien à faire dans Sodium.",
             "link": "https://modrinth.com/mod/sodium-extra",
-            "mod_version": "v0.9.3",
-            "download": "https://cdn.modrinth.com/data/PtjYWJkn/versions/q7UnsNa0/sodium-extra-fabric-0.9.3%2Bmc26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v0.9.7-beta2",
+            "download": "https://cdn.modrinth.com/data/PtjYWJkn/versions/9bFF8JOV/sodium-extra-fabric-0.9.7-beta.2%2Bmc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -46,9 +46,9 @@
             "title": "Lithium",
             "description": "Mod d'optimisation de la logique de jeu sans compromis, utile aussi bien pour les jeux solo que pour les serveurs multijoueurs.",
             "link": "https://modrinth.com/mod/lithium",
-            "mod_version": "v0.24.6",
-            "download": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/fQBdPR1m/lithium-fabric-0.24.6%2Bmc26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v0.26.4",
+            "download": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Lal8mJGR/lithium-fabric-0.26.4%2Bmc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -60,9 +60,9 @@
             "title": "iris",
             "description": "Un chargeur de packs de shaders moderne pour Minecraft.",
             "link": "https://modrinth.com/mod/iris",
-            "mod_version": "v1.11.2",
-            "download": "https://cdn.modrinth.com/data/YL57xq9U/versions/e4ioH5mG/iris-fabric-1.11.2%2Bmc26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v1.11.7",
+            "download": "https://cdn.modrinth.com/data/YL57xq9U/versions/vTN4NRGW/iris-fabric-1.11.7%2Bmc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -78,9 +78,9 @@
             "title": "Voxy",
             "description": "Un mod de rendu de niveau de détail.",
             "link": "https://modrinth.com/mod/voxy",
-            "mod_version": "v0.2.18-beta",
-            "download": "https://cdn.modrinth.com/data/fxxUqruK/versions/Zt3LPI0b/voxy-0.2.18-beta-26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v0.2.20-beta",
+            "download": "https://cdn.modrinth.com/data/fxxUqruK/versions/iIrM8ZKQ/voxy-0.2.20-beta.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -95,31 +95,49 @@
                 }
             }
         },
-        "worldedit": {
-            "img": "https://cdn.modrinth.com/data/1u6JkXh5/30698991048ced77e60c4e8284007d3782f2e6a3_96.webp",
-            "title": "WorldEdit",
-            "description": "Un éditeur de cartes Minecraft… qui fonctionne directement en jeu ! Avec sélections, schémas, copier-coller, pinceaux et scripts.",
-            "link": "https://modrinth.com/plugin/worldedit",
-            "mod_version": "v7.4.3",
-            "download": "https://cdn.modrinth.com/data/1u6JkXh5/versions/yDUBafTJ/worldedit-bukkit-7.4.3.jar",
-            "Dependant": {
+        "bordeless": {
+            "img": "https://cdn.modrinth.com/data/UIexcMP1/2d578a1f4d4bebebf19c7847eb9a1575a8a0b825.png",
+            "title": "Borderless Fullscreen",
+            "description": "Rend le mode plein écran de Minecraft plus configurable.",
+            "link": "https://modrinth.com/mod/borderless-fullscreen",
+            "mod_version": "v2.5.1",
+            "download": "https://cdn.modrinth.com/data/UIexcMP1/versions/gYKfCwIR/BorderlessFullscreen-v2.5.1-mc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
                 }
             }
         },
-        "ferritecore": {
-            "img": "https://cdn.modrinth.com/data/uXXizFIs/222a126f26f8f9ae1eb339f3b767677f18bff31f_96.webp",
-            "title": "FerriteCore",
-            "description": "Un moyen de réduire l'utilisation exagéré de la mémoire vive (RAM).",
-            "link": "https://modrinth.com/mod/ferrite-core",
-            "mod_version": "v9.0.0",
-            "download": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
-            "Dependant": {
+        "worldedit": {
+            "img": "https://cdn.modrinth.com/data/1u6JkXh5/30698991048ced77e60c4e8284007d3782f2e6a3_96.webp",
+            "title": "WorldEdit",
+            "description": "Un éditeur de cartes Minecraft… qui fonctionne directement en jeu ! Avec sélections, schémas, copier-coller, pinceaux et scripts.",
+            "link": "https://modrinth.com/plugin/worldedit",
+            "mod_version": "v7.4.6",
+            "download": "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
+                }
+            }
+        },
+        "worldeditcui": {
+            "img": "https://cdn.modrinth.com/data/NSLJJooQ/f7f0c1d36f55dbf2d8fb3ca99f4c1e10bb442be4.png",
+            "title": "WorldEditCUI",
+            "description": "WorldEditCUI est une interface utilisateur graphique pour WorldEdit. Elle est conçue pour faciliter l'utilisation de WorldEdit et prévenir les erreurs accidentelles.",
+            "link": "https://modrinth.com/mod/worldedit-cui",
+            "mod_version": "v26.3+01",
+            "download": "https://cdn.modrinth.com/data/NSLJJooQ/versions/JqjhE0fW/WorldEditCUI-26.3%2B01.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                },
+                "2": {
+                    "Title": "WorldEdit",
+                    "link": "https://modrinth.com/plugin/worldedit"
                 }
             }
         },
@@ -128,9 +146,9 @@
             "title": "Placeholder API",
             "description": "Un petit API permettant au mod d'appliquer des modifications de texte et de formater l'affichage.",
             "link": "https://modrinth.com/mod/placeholder-api",
-            "mod_version": "v3.0.0",
-            "download": "https://cdn.modrinth.com/data/eXts2L7r/versions/b3IPAHgB/placeholder-api-3.0.0%2B26.1.jar",
-            "Dependant": {
+            "mod_version": "v3.2.0",
+            "download": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -142,9 +160,9 @@
             "title": "Mod Menu",
             "description": "Ajoute un menu de mods permettant de visualiser la liste des mods installés et configurable.",
             "link": "https://modrinth.com/mod/modmenu",
-            "mod_version": "v18.0.0",
-            "download": "https://cdn.modrinth.com/data/mOgUt4GM/versions/3rsoV1bk/modmenu-18.0.0.jar",
-            "Dependant": {
+            "mod_version": "v21.0.2",
+            "download": "https://cdn.modrinth.com/data/mOgUt4GM/versions/Gu63yAGP/modmenu-21.0.2.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -160,9 +178,9 @@
             "title": "Shulker Box Tooltip",
             "description": "Voir l'intérieur des boîtes de shulker depuis votre inventaire.",
             "link": "https://modrinth.com/mod/shulkerboxtooltip",
-            "mod_version": "v5.3.0",
-            "download": "https://cdn.modrinth.com/data/2M01OLQq/versions/Yn66yzx3/shulkerboxtooltip-fabric-5.3.0%2B26.1.1.jar",
-            "Dependant": {
+            "mod_version": "v5.4.3",
+            "download": "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -178,9 +196,9 @@
             "title": "Freecam",
             "description": "Un mod qui permet d'avoir un mod spectateur libre.",
             "link": "https://modrinth.com/mod/freecam",
-            "mod_version": "v1.4.1-beta.2",
-            "download": "https://cdn.modrinth.com/data/XeEZ3fK2/versions/CcMkhJUK/freecam-fabric-1.4.1-beta.2%2Bmc26.1.2.jar",
-            "Dependant": {
+            "mod_version": "v1.5.1",
+            "download": "https://cdn.modrinth.com/data/XeEZ3fK2/versions/lwrkvqym/freecam-fabric-1.5.1%2Bmc26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -197,8 +215,8 @@
             "description": "Améliore la gestion des stocks en ajoutant diverses fonctions aux boutons de la souris.",
             "link": "https://modrinth.com/mod/mouse-tweaks",
             "mod_version": "v2.31",
-            "download": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/EBIKCzuP/MouseTweaks-fabric-mc26.1-2.31.jar",
-            "Dependant": {
+            "download": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/LeMuMhLv/MouseTweaks-fabric-mc26.3-2.31.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -214,9 +232,9 @@
             "title": "Balm",
             "description": "Couche d'abstraction pour les modules multi-chargeurs.",
             "link": "https://modrinth.com/mod/balm",
-            "mod_version": "v26.1.2.10",
-            "download": "https://cdn.modrinth.com/data/MBAkmtvl/versions/u130G6gO/balm-fabric-26.1.2-26.1.2.10.jar",
-            "Dependant": {
+            "mod_version": "v26.3.0.3",
+            "download": "https://cdn.modrinth.com/data/MBAkmtvl/versions/MYj31XNG/balm-fabric-26.3-26.3.0.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -224,13 +242,13 @@
             }
         },
         "craftingtweaks": {
-            "img": "https://cdn.modrinth.com/data/DMu0oBKf/e0ba8860a4352911234e3c8f6e5118ba652f5fc8_96.webp",
+            "img": "https://cdn.modrinth.com/data/DMu0oBKf/32bc48587e2c1b0457698a9f4f9ecf3bbda6b42b.png",
             "title": "Crafting Tweaks",
             "description": "Apportes trois nouveaux boutons à côté de la zone de fabrication pour simplifier ça gestion.",
             "link": "https://modrinth.com/mod/crafting-tweaks",
-            "mod_version": "v26.1.2.2",
-            "download": "https://cdn.modrinth.com/data/DMu0oBKf/versions/uFP71r7b/craftingtweaks-fabric-26.1.2-26.1.2.2.jar",
-            "Dependant": {
+            "mod_version": "v26.3.0.2",
+            "download": "https://cdn.modrinth.com/data/DMu0oBKf/versions/Ub10ZKbE/craftingtweaks-fabric-26.3-26.3.0.2.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -246,9 +264,9 @@
             "title": "Cloth Config API",
             "description": "Bibliothèque de configuration pour les mods Minecraft.",
             "link": "https://modrinth.com/mod/cloth-config",
-            "mod_version": "v26.1.154",
-            "download": "https://cdn.modrinth.com/data/9s6osm5g/versions/GFM8zh9J/cloth-config-26.1.154.jar",
-            "Dependant": {
+            "mod_version": "v26.3.161",
+            "download": "https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -260,9 +278,9 @@
             "title": "BetterF3",
             "description": "BetterF3 est un mod qui remplace l'interface de base par une interface hautement personnalisable et lisible.",
             "link": "https://modrinth.com/mod/betterf3",
-            "mod_version": "v18.0.2",
-            "download": "https://cdn.modrinth.com/data/8shC1gFX/versions/aRWqyAza/BetterF3-18.0.2-Fabric-26.1.jar",
-            "Dependant": {
+            "mod_version": "v20.0.0",
+            "download": "https://cdn.modrinth.com/data/8shC1gFX/versions/XB7u4eSf/BetterF3-20.0.0-Fabric-26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -282,9 +300,9 @@
             "title": "TCDCommons API",
             "description": "La bibliothèque personnelle de TheCSDev pour l'environnement de modding Minecraft.",
             "link": "https://modrinth.com/mod/tcdcommons",
-            "mod_version": "v5.3.2",
-            "download": "https://cdn.modrinth.com/data/Eldc1g37/versions/Zdxovwk8/tcdcommons-5.3.2%2Bfn-26.1.jar",
-            "Dependant": {
+            "mod_version": "v5.9.1",
+            "download": "https://cdn.modrinth.com/data/Eldc1g37/versions/gXEcThmZ/tcdcommons-5.9.1%2Bfn-26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -296,9 +314,9 @@
             "title": "Better Statistics Screen",
             "description": "Un mod pour Minecraft qui améliore l'écran des statistiques et le rend plus utile.",
             "link": "https://modrinth.com/mod/better-stats",
-            "mod_version": "v5.3.0",
-            "download": "https://cdn.modrinth.com/data/n6PXGAoM/versions/u7M3BwoL/betterstats-5.3.0%2Bfn-26.1.jar",
-            "Dependant": {
+            "mod_version": "v5.9.0",
+            "download": "https://cdn.modrinth.com/data/n6PXGAoM/versions/9klmjAbK/betterstats-5.9.0%2Bfn-26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -314,9 +332,9 @@
             "title": "Collective",
             "description": "Collective est une bibliothèque partagée contenant du code commun à tous les mods de Serilum.",
             "link": "https://modrinth.com/mod/collective",
-            "mod_version": "v8.32",
-            "download": "https://cdn.modrinth.com/data/e0M1UDsY/versions/iXqgYZEw/collective-26.1.2-8.32.jar",
-            "Dependant": {
+            "mod_version": "v8.88",
+            "download": "https://cdn.modrinth.com/data/e0M1UDsY/versions/8HffVXqM/collective-26.3.0-8.88.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -324,31 +342,31 @@
             }
         },
         "fullbrightness": {
-            "img": "https://cdn.modrinth.com/data/aEK1KhsC/d1124e6ed9eb24a9e11649159cd7c7b26cf1a6be_96.webp",
-            "title": "Full Brightness Toggle",
+            "img": "https://cdn.modrinth.com/data/FR6n6npz/eae5f7c468aecabc7ee26a515c144a44dbc5bf8a.png",
+            "title": "Boosted Brightness Remastered",
             "description": "Un mod qui permet d'alterner entre la lumière normal et sans obscurité.",
-            "link": "https://modrinth.com/mod/full-brightness-toggle",
-            "mod_version": "v4.5",
-            "download": "https://cdn.modrinth.com/data/aEK1KhsC/versions/J8JFNHkS/fullbrightnesstoggle-26.1.2-4.5.jar",
-            "Dependant": {
+            "link": "https://modrinth.com/mod/boosted-brightness-remastered",
+            "mod_version": "v1.0.5",
+            "download": "https://cdn.modrinth.com/data/FR6n6npz/versions/gSb8ImJ1/Boosted-Brightness-Remastered-Fabric-26.3-1.0.5.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
                 },
                 "2": {
-                    "Title": "Collective",
-                    "link": "https://modrinth.com/mod/collective"
+                    "Title": "Mod Menu",
+                    "link": "https://modrinth.com/mod/modmenu"
                 }
             }
         },
         "noendermangrief": {
-            "img": "https://cdn.modrinth.com/data/ss02V75k/f3792ed72df871aa36dcd189128c31f7ab07ba2f_96.webp",
+            "img": "https://cdn.modrinth.com/data/ss02V75k/c4bca89b167577b44cfc450ac0c89fdbbdbc1dad.png",
             "title": "No Enderman Grief",
             "description": "Empêchez les endermen de récupérer les blocs du monde.",
             "link": "https://modrinth.com/datapack/no-enderman-grief",
-            "mod_version": "v3.0.6",
-            "download": "https://cdn.modrinth.com/data/ss02V75k/versions/kidbxS5q/no-enderman-grief-v3.0.6.jar",
-            "Dependant": {
+            "mod_version": "v3.1.1",
+            "download": "https://cdn.modrinth.com/data/ss02V75k/versions/AAobEAsF/no-enderman-grief-v3.1.1.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -360,9 +378,9 @@
             "title": "Xaero's World Map",
             "description": "Ajoute une carte du monde en plein écran affichant les zones explorées. Fonctionne parfaitement avec la mini-carte de Xaero.",
             "link": "https://modrinth.com/mod/xaeros-world-map",
-            "mod_version": "v1.44.2",
-            "download": "https://cdn.modrinth.com/data/NcUtCpym/versions/d81YYK5J/xaeroworldmap-fabric-26.1.2-1.44.2.jar",
-            "Dependant": {
+            "mod_version": "v1.47.2",
+            "download": "https://cdn.modrinth.com/data/NcUtCpym/versions/VM8lNSSM/xaeroworldmap-fabric-26.3-1.47.2.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -374,9 +392,9 @@
             "title": "Xaero's Minimap",
             "description": "Affiche une carte dans un coin de votre écran. Permet de créer des points de repère pour retrouver facilement les lieux marqués.",
             "link": "https://modrinth.com/mod/xaeros-minimap",
-            "mod_version": "v26.4.2",
-            "download": "https://cdn.modrinth.com/data/1bokaNcj/versions/fklv23QW/xaerominimap-fabric-26.1.2-26.4.2.jar",
-            "Dependant": {
+            "mod_version": "v26.6.2",
+            "download": "https://cdn.modrinth.com/data/1bokaNcj/versions/MfxfgXaO/xaerominimap-fabric-26.3-26.6.2.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -388,9 +406,9 @@
             "title": "Just Enough Items",
             "description": "Voir les articles et les recettes.",
             "link": "https://modrinth.com/mod/jei",
-            "mod_version": "v29.20.0.58",
-            "download": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/WV36HUaB/jei-26.1.2-fabric-29.20.0.58.jar",
-            "Dependant": {
+            "mod_version": "v31.24.0.132",
+            "download": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/s5IfQyC6/jei-26.3-fabric-31.24.0.132.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
@@ -402,12 +420,76 @@
             "title": "Remove Reloading Screen",
             "description": "Permet de charger les packs de ressources en arrière-plan, ce qui vous permet de faire d'autres choses pendant l'attente !",
             "link": "https://modrinth.com/mod/rrls",
-            "mod_version": "v5.2.6",
-            "download": "https://cdn.modrinth.com/data/ZP7xHXtw/versions/J8aRjeWe/rrls-5.2.6%2Bmc.26.1.jar",
-            "Dependant": {
+            "mod_version": "v5.3.0",
+            "download": "https://cdn.modrinth.com/data/ZP7xHXtw/versions/KWzRPho7/rrls-5.3.0%2Bmc.26.3.jar",
+            "required": {
                 "1": {
                     "Title": "Fabric API",
                     "link": "https://modrinth.com/mod/fabric-api"
+                }
+            }
+        },
+        "smoothswapping": {
+            "img": "https://cdn.modrinth.com/data/ydZic5r4/icon.png",
+            "title": "Smooth Swapping",
+            "description": "Déplace les articles en douceur dans les inventaires.",
+            "link": "https://modrinth.com/mod/smooth-swapping",
+            "mod_version": "v0.9.11",
+            "download": "https://cdn.modrinth.com/data/ydZic5r4/versions/TYYQn5Mn/smoothswapping-0.9.11-26.3-fabric.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                },
+                "2": {
+                    "Title": "Mod Menu",
+                    "link": "https://modrinth.com/mod/modmenu"
+                }
+            }
+        },
+        "nowaypoints": {
+            "img": "https://cdn.modrinth.com/data/k5GXnVha/e97bd5171947c57d7e7b8df0acf453ede9cbb130.png",
+            "title": "No Waypoints/Locator Bar",
+            "description": "Un mod minimaliste qui désactive la barre de points de passage/localisation.",
+            "link": "https://modrinth.com/mod/no-way",
+            "mod_version": "v1.4.1",
+            "download": "https://cdn.modrinth.com/data/k5GXnVha/versions/V0HN4kVh/no-way-1.4.1.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                }
+            }
+        },
+        "zoom": {
+            "img": "https://cdn.modrinth.com/data/uagtqGzt/85cdc28544a3259b0f0ff8c7308081de854b6ef9.png",
+            "title": "ZoomX",
+            "description": "Un mod de zoom simple et léger pour Minecraft (Vanilla/Sodium).",
+            "link": "https://modrinth.com/mod/zoomx",
+            "mod_version": "v26.3",
+            "download": "https://cdn.modrinth.com/data/uagtqGzt/versions/3hD3gVhy/zoomx-26.3.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                }
+            }
+        },
+        "music": {
+            "img": "https://cdn.modrinth.com/data/A4YQgwzz/cb98214bb1f4ecb2bcb2072759b4ab4a76ec0deb.png",
+            "title": "Music Notification",
+            "description": "Configurer les notifications visuelles lors de la lecture de musique en jeu.",
+            "link": "https://modrinth.com/mod/music-notification",
+            "mod_version": "v3.4.0",
+            "download": "https://cdn.modrinth.com/data/A4YQgwzz/versions/WxJXkQ5G/musicnotification-fabric-3.4.0%2Bmc26.3.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                },
+                "2": {
+                    "Title": "Cloth Config",
+                    "link": "https://modrinth.com/mod/cloth-config"
                 }
             }
         }

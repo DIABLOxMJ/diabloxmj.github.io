@@ -1,0 +1,191 @@
+@font-face {
+	font-family: 'Beta';
+	src:	url("../fonts/Beta.ttf")	format("truetype"),
+			url("../fonts/Beta.woff")	format("woff"),
+			url("../fonts/Beta.woff2")	format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+* {
+	box-sizing: border-box;
+	--color-white: #ffffff;
+	--color-bright: #e0d0d0;
+	--color-blue: #aaaaff;
+	--color-gray: #595959;
+	--color-light-gray: #8e8e8e;
+	--color-red: #9b1616;
+	--color-green: #199719;
+	--color-orange: #f7942b;
+	--color-orange-dark: #b36b1f;
+	--color-frame: rgba(70, 70, 80, 0.1);
+	--color-frame-shadow: rgba(0, 0, 0, 0.5);
+	--color-button: #9e9e9e;
+	--color-button-shadow: #4e4e4e;
+	--color-button-hover: #aeaeae;
+	--color-button-hover-shadow: #5e5e5e;
+	--padding: 1em;
+	font-size: 100%;
+}
+
+body {
+	margin: 0;
+	background-color: #1d1d1d;
+	background-image: url("../img/bg_body.png");
+	image-rendering: pixelated;	
+	font-family: sans-serif;
+	color: var(--color-bright);
+}
+
+.main {
+	display: flex;
+	place-content: center;
+	column-gap: 2em;
+	row-gap: 2em;
+	max-width: 70rem;
+	margin: 2rem auto auto;
+	padding-left: var(--padding);
+	padding-right: var(--padding);
+}
+
+/* ------ */
+/* Header */
+/* ------ */
+
+.header {
+	background-image: url("../img/bg_header.png");
+	image-rendering: pixelated;
+	height: 48px;
+	padding-left: var(--padding);
+	padding-right: var(--padding);
+}
+
+.nav {
+	margin: auto;
+	max-width: 68.5rem;
+	display: flex;
+	flex-direction: row;
+	place-items: center;
+	column-gap: 1em;
+	height: 100%;
+}
+
+.nav-logo {
+	image-rendering: -moz-crisp-edges;
+	image-rendering: pixelated;
+	height: 40px;
+	width: auto;
+}
+
+.nav-link {
+	font-weight: bold;
+	padding: 0.5em;
+	color: var(--color-white);
+}
+
+.nav-link-start {
+	text-align: start;
+}
+.nav-link-end {
+	text-align: end;
+	flex: 1;
+}
+
+.nav-link-blue {
+	color: var(--color-blue);
+}
+
+/* ------ */
+/* Header */
+/* ------ */
+
+/* ------ */
+/* Footer */
+/* ------ */
+
+.footer {
+	margin: 2em;
+	text-align: center;
+	color: var(--color-gray);
+	font-size: smaller;
+}
+
+.footer-link {
+	color: var(--color-light-gray);
+}
+
+/* ------ */
+/* Footer */
+/* ------ */
+
+a {
+	color: var(--color-blue);
+}
+
+a, a:visited {
+	text-decoration: none;
+}
+
+p {
+	margin-top: 1.5rem;
+	text-align: justify;
+}
+
+.p--warning {
+	color: var(--color-orange);
+	font-weight: bold;
+}
+
+.p--nomargin {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+h1 {
+	font-size: 1.75em;
+	margin: 0;
+}
+
+h2 {
+	font-size: 1.5em;
+}
+
+h2, h3, h4 {
+	margin-top: 0;
+	margin-bottom: 0.75rem;
+}
+
+hr {
+	height: 1em;
+	border-bottom: none;
+	border-left: none;
+	border-right: none;
+	border-top: 2px full gray;
+	width: 100%;
+}
+
+li {
+	text-align: justify;
+}
+
+.profil {
+	align-items: center;
+	text-align: center;
+}
+
+.ico {
+	width: 40px;
+}
+
+.ico-youtube {filter: brightness(0) saturate(100%) invert(45%) sepia(100%) saturate(7457%) hue-rotate(354deg) brightness(90%) contrast(126%);}
+.ico-discord {filter: brightness(0) saturate(100%) invert(44%) sepia(86%) saturate(4482%) hue-rotate(224deg) brightness(100%) contrast(91%);}
+.ico-facebook {filter: brightness(0) saturate(100%) invert(27%) sepia(92%) saturate(4051%) hue-rotate(214deg) brightness(101%) contrast(103%);}
+.ico-instagram {filter: brightness(0) saturate(100%) invert(15%) sepia(96%) saturate(7499%) hue-rotate(329deg) brightness(98%) contrast(108%);}
+.ico-twitch {filter: brightness(0) saturate(100%) invert(53%) sepia(90%) saturate(6590%) hue-rotate(250deg) brightness(105%) contrast(101%);}
+.ico-html {filter: brightness(0) saturate(100%) invert(58%) sepia(66%) saturate(5041%) hue-rotate(341deg) brightness(88%) contrast(104%);}
+.ico-css {filter: brightness(0) saturate(100%) invert(24%) sepia(14%) saturate(6944%) hue-rotate(248deg) brightness(94%) contrast(94%);}
+.ico-nodejs {filter: brightness(0) saturate(100%) invert(57%) sepia(35%) saturate(645%) hue-rotate(62deg) brightness(91%) contrast(83%);}
+.ico-python {filter: brightness(0) saturate(100%) invert(40%) sepia(83%) saturate(391%) hue-rotate(164deg) brightness(88%) contrast(89%);}
+.ico-js {filter: brightness(0) saturate(100%) invert(99%) sepia(97%) saturate(5446%) hue-rotate(333deg) brightness(95%) contrast(107%);}
+.ico-white {filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(3804%) hue-rotate(324deg) brightness(105%) contrast(110%);}
