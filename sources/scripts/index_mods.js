@@ -45,16 +45,13 @@ function initModVersionList(containerMenuId, containerMainId, basePath = '') {
 					
 					// Étape 2 : Charger dynamiquement le fichier JSON spécifique à cette version au clic
 					loadModsLists(basePath, extractFile, containerMain);
-					//loadDownloads(basePath, extractFile, containerDownload);
 				});
 
 				listContainer.appendChild(btnSelector);
 			});
 
 			// Charger dynamiquement la première version par défaut au chargement initial
-			console.log("(initModVersionList) defaultFile : " + defaultFile);
 			loadModsLists(basePath, defaultFile, containerMain);
-			//loadDownloads(basePath, extractFile, containerDownload);
 		})
 		.catch(error => {
 			console.error("(initModVersionList) Erreur lors de l'initialisation des versions :", error);
@@ -63,7 +60,6 @@ function initModVersionList(containerMenuId, containerMainId, basePath = '') {
 
 // On charge le contenu avant de l'afficher dans viewMods
 function loadModsLists(basePath, baseFile, containerMain) {
-	console.log("(loadModsLists) baseFile : " + baseFile);
 	// Nettoyer le conteneur principal et afficher un message de chargement temporaire
 	containerMain.innerHTML = '<p>Chargement de la liste...</p>';
 	
@@ -166,7 +162,11 @@ function viewMods(basePath, dataBase, containerMain) {
 
 		const btnDownload = document.createElement('a'); // génère une nouvelle zone de balisage "a"
 		btnDownload.className = 'button'; // utilise un .frame présent dans le css
-		btnDownload.classList.add('active');
+		if (item.download.length > 0) {
+			btnDownload.classList.add('active');
+		} else {
+            btnDownload.classList.add('inactive');
+        }
         btnDownload.href = item.download;
         btnDownload.target = "_blank";
         btnDownload.textContent = 'Télécharger';
@@ -183,7 +183,7 @@ function viewMods(basePath, dataBase, containerMain) {
         modInfo.appendChild(required);
 		modAction.appendChild(btnSource);
 		modAction.appendChild(btnDownload);
-		modAction.appendChild(version);
+		if (item.download.length > 0) modAction.appendChild(version);
         
         modCard.appendChild(img);
         modCard.appendChild(modInfo);

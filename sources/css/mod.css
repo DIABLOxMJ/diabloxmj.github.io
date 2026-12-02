@@ -55,5 +55,7 @@
 
 .active {background: linear-gradient(#22b010, #156B0A);}
 .active:hover {background: linear-gradient(#228010, #103B07);}
+.inactive {background: linear-gradient(#b02210, #6B150A);}
+.inactive:hover {background: linear-gradient(#802210, #3B1007);}
 .link {background: linear-gradient(#22b0f0, #0D83BA);}
 .link:hover {background: linear-gradient(#2280f0, #0D5BBA);}

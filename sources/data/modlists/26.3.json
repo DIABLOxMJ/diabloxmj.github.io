@@ -5,8 +5,8 @@
             "title": "Fabric API",
             "description": "L'API principale utilisée pour faire fonctionner Fabric est celle des mods.",
             "link": "https://modrinth.com/mod/fabric-api",
-            "mod_version": "v0.162.0",
-            "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/v2j28coa/fabric-api-0.162.0%2B26.3.jar",
+            "mod_version": "v0.168.0",
+            "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/MkVuWdxf/fabric-api-0.168.0%2B26.3.jar",
             "required": {}
         },
         "sodium": {
@@ -14,8 +14,8 @@
             "title": "Sodium",
             "description": "Sodium est un puissant moteur de rendu pour Minecraft qui améliore considérablement la fréquence d'images et les micro-saccades.",
             "link": "https://modrinth.com/mod/sodium",
-            "mod_version": "v0.9.4-beta2",
-            "download": "https://cdn.modrinth.com/data/AANobbMI/versions/RlRgB5qP/sodium-fabric-0.9.3-beta.2%2Bmc26.3.jar",
+            "mod_version": "v0.9.3",
+            "download": "https://cdn.modrinth.com/data/AANobbMI/versions/tFcTKXDx/sodium-fabric-0.9.3%2Bmc26.3.jar",
             "required": {
                 "1": {
                     "Title": "Fabric API",
@@ -28,8 +28,8 @@
             "title": "Sodium Extra",
             "description": "Un module complémentaire pour Sodium qui ajoute des fonctionnalités qui n'ont rien à faire dans Sodium.",
             "link": "https://modrinth.com/mod/sodium-extra",
-            "mod_version": "v0.9.7-beta2",
-            "download": "https://cdn.modrinth.com/data/PtjYWJkn/versions/9bFF8JOV/sodium-extra-fabric-0.9.7-beta.2%2Bmc26.3.jar",
+            "mod_version": "v0.9.6",
+            "download": "https://cdn.modrinth.com/data/PtjYWJkn/versions/OoLJ6law/sodium-extra-fabric-0.9.6%2Bmc26.3.jar",
             "required": {
                 "1": {
                     "Title": "Fabric API",
@@ -180,6 +180,38 @@
             "link": "https://modrinth.com/mod/shulkerboxtooltip",
             "mod_version": "v5.4.3",
             "download": "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                },
+                "2": {
+                    "Title": "Mod Menu",
+                    "link": "https://modrinth.com/mod/modmenu"
+                }
+            }
+        },
+        "malilib": {
+            "img": "https://cdn.modrinth.com/data/GcWjdA9I/a530ae55df5e0c405f5cf1b3e4fd6163a398bdc3.png",
+            "title": "MaLiLib",
+            "description": "Une bibliothèque pour les mods clients de Masa.",
+            "link": "https://modrinth.com/mod/malilib",
+            "mod_version": "v0.30.3",
+            "download": "https://cdn.modrinth.com/data/GcWjdA9I/versions/231JjEDd/malilib-fabric-26.3-0.30.3.jar",
+            "required": {
+                "1": {
+                    "Title": "Fabric API",
+                    "link": "https://modrinth.com/mod/fabric-api"
+                }
+            }
+        },
+        "litematica": {
+            "img": "https://cdn.modrinth.com/data/bEpr0Arc/25b5529d7a3b030ac136a6ce879d8ed2a1aa4a8d.png",
+            "title": "Litematica",
+            "description": "Un module schématique côté client avec des fonctionnalités supplémentaires pour le travail en mode créatif.",
+            "link": "https://modrinth.com/mod/litematica",
+            "mod_version": "v0.29.2",
+            "download": "https://cdn.modrinth.com/data/bEpr0Arc/versions/wY6SgUwn/litematica-fabric-26.3-0.29.2.jar",
             "required": {
                 "1": {
                     "Title": "Fabric API",

@@ -488,8 +488,8 @@
             "title": "Just Enough Resources",
             "description": "Intégration JEI qui ajoute des informations sur les créatures, la génération du monde, les villageois et bien plus encore !",
             "link": "https://modrinth.com/mod/just-enough-resources-jer",
-            "mod_version": "v1.9.0.31",
-            "download": "https://cdn.modrinth.com/data/uEfK2CXF/versions/wtZJoBTD/JustEnoughResources-Fabric-1.21.11-1.9.0.31.jar",
+            "mod_version": "v1.11.0.64",
+            "download": "https://cdn.modrinth.com/data/uEfK2CXF/versions/UVP2aDOK/JustEnoughResources-Fabric-26.3-1.11.0.64.jar",
             "required": {
                 "1": {
                     "Title": "Fabric API",
@@ -506,8 +506,8 @@
             "title": "Just Enough Professions",
             "description": "Un module complémentaire JEI qui ajoute des postes de travail professionnels.",
             "link": "https://modrinth.com/mod/just-enough-professions-jep",
-            "mod_version": "v10.0.0",
-            "download": "https://cdn.modrinth.com/data/kB56GtWA/versions/hGoqP2tN/JustEnoughProfessions-fabric-1.21.11-10.0.0.jar",
+            "mod_version": "v130.0",
+            "download": "https://cdn.modrinth.com/data/kB56GtWA/versions/846p7ETu/JustEnoughProfessions-fabric-26.3-130.0.jar",
             "required": {
                 "1": {
                     "Title": "Fabric API",
