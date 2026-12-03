@@ -1,0 +1,62 @@
+.frame-storage {
+	background-color: var(--color-frame);
+	width: 1200px !important;
+	height: 520px;
+	margin: 15px;
+	padding: 15px;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px var(--color-frame-shadow);
+	border: 1px solid #2d2d37;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+}
+
+.frame-controller {
+	background-color: var(--color-frame);
+	width: 600px;
+	height: 240px;
+	margin: 15px;
+	padding: 15px;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px var(--color-frame-shadow);
+	border: 1px solid #2d2d37;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+
+.frame-preview {
+	background-color: var(--color-frame);
+	width: 400px;
+	height: 450px;
+	margin: 15px;
+	padding: 15px;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px var(--color-frame-shadow);
+	border: 1px solid #2d2d37;
+	display: flex;
+	justify-content: space-around;
+	align-content: space-around;
+	align-items: center;
+	flex-direction: column;
+}
+
+.frame-group {
+	margin-bottom: 20px;
+}
+
+input {
+	font-size: 15px;
+}
+
+.textbox {
+	width: 450px;
+	
+}
+
+canvas {
+	width: 376px;
+	height: 376px;
+}
