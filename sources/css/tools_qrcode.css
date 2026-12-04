@@ -1,7 +1,7 @@
 .frame-storage {
 	background-color: var(--color-frame);
-	width: 1200px !important;
-	height: 680px;
+	width: max-content !important;
+	height: max-content;
 	margin: 15px;
 	padding: 15px;
 	border-radius: 8px;
@@ -20,7 +20,7 @@
 .frame-link {
 	background-color: var(--color-frame);
 	width: max-content;
-	height: auto;
+	height: max-content;
 	margin: 15px;
 	padding: 15px;
 	gap: 10px;
@@ -40,8 +40,8 @@
 
 .frame-controller {
 	background-color: var(--color-frame);
-	width: 600px;
-	height: 240px;
+	width: max-content;
+	height: max-content;
 	margin: 15px;
 	padding: 15px;
 	border-radius: 8px;
@@ -55,8 +55,8 @@
 
 .frame-preview {
 	background-color: var(--color-frame);
-	width: 400px;
-	height: 450px;
+	width: max-content;
+	height: max-content;
 	margin: 15px;
 	padding: 15px;
 	border-radius: 8px;
