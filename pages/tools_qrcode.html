@@ -26,37 +26,42 @@
 
 		<main class="main">
 			<div class="frame-storage">
-
-				<div class="frame-controller">
-					<div class="frame-group">
+				<div class="frame-main">
+					<h2>Générateur à QRCode</h2>
+					<hr>
+					<div class="frame-link">
 						<label for="text-input">Texte ou URL :</label>
 						<input type="text" id="text-input" class="textbox" placeholder="Entrez un lien..." field-sizing: content;> 
 					</div>
-					<div class="frame-group">
-						<label for="logo-input">Ajouter un logo (optionnel) :</label>
-						<input type="file" id="logo-input" accept="image/*">
+					<div class="frame-container">
+						<div class="frame-controller">
+							<div class="frame-group">
+								<label for="logo-input">Ajouter un logo (optionnel) :</label>
+								<input type="file" id="logo-input" accept="image/*">
+							</div>
+							<div class="frame-group">
+								<label for="color-dots">Couleur des points :</label>
+								<input type="color" id="color-dots" value="#000000">
+							</div>
+							<div class="frame-group">
+								<label for="color-bg">Couleur de fond :</label>
+								<input type="color" id="color-bg" value="#ffffff">
+							</div>
+							<div class="frame-group">
+								<label for="dots-style">Style des points :</label>
+								<select id="dots-style">
+									<option value="square">Carré (Classique)</option>
+									<option value="dots">Rond</option>
+									<option value="rounded">Arrondi</option>
+									<option value="extra-rounded">Très arrondi</option>
+								</select>
+							</div>
+						</div>
+						<div class="frame-preview">
+							<div id="canvas"></div>
+							<button id="download-btn">Télécharger en PNG</button>
+						</div>
 					</div>
-					<div class="frame-group">
-						<label for="color-dots">Couleur des points :</label>
-						<input type="color" id="color-dots" value="#000000">
-					</div>
-					<div class="frame-group">
-						<label for="color-bg">Couleur de fond :</label>
-						<input type="color" id="color-bg" value="#ffffff">
-					</div>
-					<div class="frame-group">
-						<label for="dots-style">Style des points :</label>
-						<select id="dots-style">
-							<option value="square">Carré (Classique)</option>
-							<option value="dots">Rond</option>
-							<option value="rounded">Arrondi</option>
-							<option value="extra-rounded">Très arrondi</option>
-						</select>
-					</div>
-				</div>
-				<div class="frame-preview">
-					<div id="canvas"></div>
-					<button id="download-btn">Télécharger en PNG</button>
 				</div>
 			</div>
 		</main>
