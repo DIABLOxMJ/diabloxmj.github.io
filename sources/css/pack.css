@@ -7,8 +7,8 @@
 }
 
 .frame {
-	height: auto !important;
-	max-height: auto !important;
+	height: unset !important;
+	max-height: unset !important;
 }
 
 .frame-card-pack {
