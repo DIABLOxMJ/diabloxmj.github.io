@@ -104,6 +104,7 @@ h2 {
 	width: max-content;
 	margin-top: 10px;
 	margin-left: 4px;
+	color: #ffffff;
 }
 
 .frame-card-text p {
@@ -111,4 +112,5 @@ h2 {
 	max-height: 50px;
 	margin-left: 4px;
 	margin-top: -10px;
+	color: #ffffff;
 }

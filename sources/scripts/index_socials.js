@@ -19,10 +19,11 @@ function initSocialButton(container01Id, container02Id, container03Id, basePath 
 			container03.innerHTML = '';
 			
 			data.forEach((item, index) => {
-				const btnSocial = document.createElement('div');
+				const btnSocial = document.createElement('a');
 				btnSocial.className = 'frame-card';
 				btnSocial.href = item.link;
 				btnSocial.target = "_blank";
+				btnSocial.rel = "noopener noreferrer";
 
 				const img = document.createElement('img');
 				img.src = item.ico;
