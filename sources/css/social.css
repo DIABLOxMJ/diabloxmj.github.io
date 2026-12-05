@@ -42,6 +42,7 @@ h2 {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	color: #ffffff;
 }
 
 .frame-container {
