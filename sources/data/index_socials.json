@@ -1,0 +1,142 @@
+[
+	{
+		"title": "Discord",
+		"description": "Vous aimez Doctor Who et les jeux-vidéos, voici le Discord Français.",
+		"ico": "../sources/img/logo/logo_discord.png",
+		"link": "https://discord.gg/EYF3nttUGS",
+		"type": "communication"
+	},
+	{
+		"title": "Twitter",
+		"description": "J'y suis pour suivre les actualité.<br>C'est rare que je publie dessus.",
+		"ico": "../sources/img/logo/logo_twitter.png",
+		"link": "https://x.com/DIABLOxMJ",
+		"type": "communication"
+	},
+	{
+		"title": "Steam",
+		"description": "Ma plateforme préféré très actif dessus.",
+		"ico": "../sources/img/logo/logo_steam_lite.png",
+		"link": "https://steamcommunity.com/id/DIABLOxMJ/",
+		"type": "communication"
+	},
+	{
+		"title": "Nexus Mods",
+		"description": "Je publie mes créations modding/traduction dessus.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/profile/DIABLOxMJ/mods",
+		"type": "communication"
+	},
+	{
+		"title": "YouTube",
+		"description": "L'endroit où je dépose mes créations vidéos.",
+		"ico": "../sources/img/logo/logo_youtube.png",
+		"link": "https://www.youtube.com/user/DIABLOxMJ",
+		"type": "media"
+	},
+	{
+		"title": "Twitch",
+		"description": "Il y a un temps où j'était actif pour suivre mes aventures.",
+		"ico": "../sources/img/logo/logo_twitch.png",
+		"link": "https://www.twitch.tv/diabloxmj",
+		"type": "media"
+	},
+	{
+		"title": "Suno",
+		"description": "Très actif en ce moment, je réalise beaucoup de création.",
+		"ico": "../sources/img/logo/logo_suno.png",
+		"link": "https://suno.com/@diabloxmj",
+		"type": "media"
+	},
+	{
+		"title": "Tiktok",
+		"description": "Je me suis perdu dans ce réseau.<br>Pour partage beaucoup de bétise.",
+		"ico": "../sources/img/logo/logo_tiktok.png",
+		"link": "https://www.tiktok.com/@diabloxmj",
+		"type": "media"
+	},
+	{
+		"title": "Fallout Who Regenerated (Patch français)",
+		"description": "Un mod de traduction pour Fallout 4.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/fallout4/mods/83035",
+		"type": "modding"
+	},
+	{
+		"title": "Fallout Who Regenerated Wiki",
+		"description": "Un Wiki refait en français pour Fallout Who Regenerated.",
+		"ico": "../sources/img/logo/logo_fandom.png",
+		"link": "https://falloutwho.fandom.com/fr/wiki/Fallout_Who_Wiki",
+		"type": "modding"
+	},
+	{
+		"title": "Fallout Who Vegas (Patch français)",
+		"description": "Un mod de traduction pour Fallout New Vegas.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/newvegas/mods/92639",
+		"type": "modding"
+	},
+	{
+		"title": "TARDIS STL Reborn (Patch français)",
+		"description": "Un mod de traduction pour Skyrim.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/skyrim/mods/122706",
+		"type": "modding"
+	},
+	{
+		"title": "TARDIS STL Reborn SE (Patch français)",
+		"description": "Un mod de traduction pour Skyrim Special Edition.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/skyrimspecialedition/mods/200571",
+		"type": "modding"
+	},
+	{
+		"title": "Fallout London (Patch français)",
+		"description": "Un mod de traduction pour Fallout 4 London.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/fallout4london/mods/51",
+		"type": "modding"
+	},
+	{
+		"title": "Conflict Team (Workshop Steam)",
+		"description": "Un mod qui ajoute l'équipe Conflict pour le jeu Door Kickers 2",
+		"ico": "../sources/img/logo/logo_steam_lite.png",
+		"link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3594284396",
+		"type": "modding"
+	},
+	{
+		"title": "Conflict Team (NexusMods)",
+		"description": "Un mod qui ajoute l'équipe Conflict pour le jeu Door Kickers 2",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/doorkickers2/mods/382",
+		"type": "modding"
+	},
+	{
+		"title": "DebugMap : Amnesia The Bunkers",
+		"description": "Apprendre le modding avec une carte de debug.",
+		"ico": "../sources/img/logo/logo_steam_lite.png",
+		"link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3472767538",
+		"type": "modding"
+	},
+	{
+		"title": "Cash Dominion",
+		"description": "La domination du monde passe par un système économique.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/7daystodie/mods/8237",
+		"type": "modding"
+	},
+	{
+		"title": "Survival Kit",
+		"description": "Envie d'un départ équipé, Sélectionnez votre équipement.",
+		"ico": "../sources/img/logo/logo_nexusmods.png",
+		"link": "https://www.nexusmods.com/7daystodie/mods/8399",
+		"type": "modding"
+	},
+	{
+		"title": "Unreal Player",
+		"description": "Envie d'avoir quelque changement dans les réglages.",
+		"ico": "../sources/img/logo/logo_factorio.png",
+		"link": "https://mods.factorio.com/mod/UnrealPlayer",
+		"type": "modding"
+	}
+]

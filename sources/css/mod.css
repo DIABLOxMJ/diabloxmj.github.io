@@ -3,6 +3,7 @@
 	overflow-y: auto;
 	overscroll-behavior: contain; /* Empêche le rebond / la propagation du scroll à la fenêtre */
 }
+
 .frame-modCard {
 	background-color: var(--color-frame);
 	width: auto;

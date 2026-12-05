@@ -54,6 +54,7 @@ body {
 /* ------ */
 
 .header {
+	position: relative;
 	background-image: url("../img/bg_header.png");
 	image-rendering: pixelated;
 	height: 48px;
@@ -105,6 +106,7 @@ body {
 /* ------ */
 
 .footer {
+	position: relative;
 	margin: 2em;
 	text-align: center;
 	color: var(--color-gray);
