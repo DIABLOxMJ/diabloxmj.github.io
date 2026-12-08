@@ -1,0 +1,33 @@
+table, tr, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+table {
+    max-width: 62.5rem;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+tr, td {
+    padding: 10px;
+}
+
+.wrap {
+    white-space: wrap;
+}
+
+.table-header {
+    background-color: tan;
+    border: 1px solid black;
+    color: black;
+}
+
+tr:nth-child(even) {
+    background: rgba(0,0,0,0.25);
+}
+
+tr:nth-child(odd) {
+    background: rgba(127,127,127,0.25);
+}

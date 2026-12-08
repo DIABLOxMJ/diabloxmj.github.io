@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://betacraft.uk/heartbeat-tutorial -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="betacraft, launcher, proxy, minecraft, beta, alpha, classic, server">
+    <meta name="generator" content="betacraftuk/homepage">
+    <meta name="description" content="Learn how to include your server on Betacraft server list">
+    <meta name="author" content="Betacraft Team">
+
+    <title>Heartbeat tutorial - Betacraft</title>
+    <link rel="icon" href="https://betacraft.uk/assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./Heartbeat tutorial - Betacraft_files/style.css">
+    <link rel="stylesheet" href="./Heartbeat tutorial - Betacraft_files/flags.css">
+</head>
+<body>
+    <header class="navigation-container" aria-label="Header">
+        <nav aria-label="Navigation and logo" class="navigation">
+            <a class="navigation__home" href="https://betacraft.uk/" title="Homepage" aria-label="Go to homepage">
+                <img class="navigation__logo" alt="Betacraft written in the old Minecraft logo style" src="./Heartbeat tutorial - Betacraft_files/logo.png">
+            </a>
+            <div class="navigation__links navigation__links--start" aria-label="Site navigation">
+                <a class="navigation__link navigation__link--white" href="https://betacraft.uk/blog">Blog</a>
+                <a class="navigation__link navigation__link--white" href="https://betacraft.uk/downloads">Downloads</a>
+                <a class="navigation__link navigation__link--white" href="https://www.patreon.com/Betacraft">Donate</a>
+                
+            </div>
+            <div class="navigation__links navigation__links--end" aria-label="Account navigation">
+                
+                <a class="navigation__link" href="https://betacraft.uk/login">Log in</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    
+    
+
+    
+<main class="main" aria-label="Main content">
+    <section aria-label="Profile">
+        <h2>Adding your server to <a href="https://betacraft.uk/serverlist" target="_blank">Betacraft server list</a></h2>
+        <h3>⚠️ Prerequisites</h3>
+        <ul>
+            <li>
+                If your server is non-moderated (e.g. is an anarchy server, or doesn't enforce its rules), you should clearly state so in its server list entry.
+            </li>
+            <li>
+                If your server is whitelisted, you need to clearly state that in its server list entry and provide a way to get whitelisted.
+            </li>
+            <li>
+                Your server entry should not impersonate another server.
+            </li>
+            <li>
+                Absolutely no vulgar or offensive language is allowed on any server entry.
+            </li>
+            <li>
+                We reserve the right to delist any servers that fail to comply.
+            </li>
+            <li>
+                To make your server able to ping the server list, you must contact Moresteck on our Discord server to assign a private key for your server address.
+            </li>
+        </ul>
+        <hr>
+        <p>
+            The process of adding your server to the list is different depending on server software.
+        </p>
+        <ul>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#vanilla">Vanilla or hMod servers</a>
+            </li>
+            <ul>
+                <li>
+                    <a href="https://betacraft.uk/heartbeat-tutorial#a1.0.16">a1.0.16 to 1.16.5</a>
+                </li>
+                <li>
+                    <a href="https://betacraft.uk/heartbeat-tutorial#16a">c0.0.16a_02 to c0.30 and a1.0.15</a>
+                </li>
+                <li>
+                    <a href="https://betacraft.uk/heartbeat-tutorial#1.17">1.17 to 1.17.1</a>
+                </li>
+                <li>
+                    <a href="https://betacraft.uk/heartbeat-tutorial#1.18">1.18 and later</a>
+                </li>
+            </ul>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#bukkit">Bukkit or Spigot servers</a>
+            </li>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#codie-remakes">Codie's a1.0.5-a1.0.14 server remakes</a>
+            </li>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#15a">MrLordSith's c0.0.15a server mod</a>
+            </li>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#mcgalaxy">MCGalaxy 1.9.5.0+</a>
+            </li>
+        </ul>
+
+        <ul>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#modern-java-note">A note about Java 9+</a>
+            </li>
+        </ul>
+        
+        <ul>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#settings-bukkit">Configuration setup</a>
+            </li>
+            <li>
+                <a href="https://betacraft.uk/heartbeat-tutorial#setting-icon">Setting an icon</a>
+            </li>
+        </ul>
+        <hr>
+        <h3 id="vanilla">Vanilla or hMod servers</h3>
+        <span class="span--note">
+            <i>You can find vanilla servers <a href="https://betacraft.uk/server-archive/" target="_blank">here</a>.</i>
+            <i>hMod archives are available <a href="https://web.archive.org/web/20231205185708/https://hey0.net/minecraft/" target="_blank">here</a>.</i>
+        </span>
+        <br>
+        <br>
+
+        <h4 id="a1.0.16"><u>a1.0.16 to 1.16.5</u></h4>
+        <ol>
+            <li>
+                <p>
+                    <a href="https://github.com/betacraftuk/serverlist-agent/releases/latest/download/serverlist-agent.jar">Download the serverlist agent</a>, save it to your server directory.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Modify your server start script by adding: <text class="mono">-javaagent:serverlist-agent.jar</text> to it.
+                </p>
+                <p>
+                    The final start script should look like this:
+                </p>
+                <p class="mono">
+                    java -javaagent:serverlist-agent.jar -jar minecraft_server.jar nogui
+                </p>
+            </li>
+            <li>
+                <p>
+                    Start the server. If you see that BetacraftPing loaded, proceed with the next step. <br><text class="span--note">(if not, contact us for support on our Discord server)</text>
+                </p>
+            </li>
+            <li>
+                <p>
+                    Open up <text class="mono">betacraft/ping_details.json</text> in a text editor. Modify it accordingly for your needs, and save.<br>Explanation for each setting can be found <a href="https://betacraft.uk/heartbeat-tutorial#settings-bukkit">here</a>.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Start the server again.
+                </p>
+            </li>
+        </ol>
+        <br>
+
+        <h4 id="16a"><u>c0.0.16a_02 to c0.30</u> and <u>a1.0.15</u></h4>
+        <span class="span--note">
+            For information about setting up a c0.0.15a server with MrLordSith's server mod, <a href="https://betacraft.uk/heartbeat-tutorial#15a">see below</a>.<br>
+            For information about MCGalaxy, <a href="https://betacraft.uk/heartbeat-tutorial#mcgalaxy">see below</a>.
+        </span>
+        <ul>
+            <li>
+                <p>
+                    Follow steps from the <a href="https://betacraft.uk/heartbeat-tutorial#a1.0.16">a1.0.16 to 1.16.5</a> guide, except at step 2 also add: <text class="mono">-DmojangAuth=true</text> <br>if you want to enable Online Mode.
+                </p>
+                <p>
+                    The final script should look like this (for Classic):
+                </p>
+                <p class="mono">
+                    java -DmojangAuth=true -javaagent:serverlist-agent.jar -cp minecraft-server.jar com.mojang.minecraft.server.MinecraftServer
+                </p>
+                <p>
+                    The final script should look like this (for a1.0.15):
+                </p>
+                <p class="mono">
+                    java -DmojangAuth=true -javaagent:serverlist-agent.jar -jar minecraft_server.jar nogui
+                </p>
+            </li>
+            <li>
+                <p>
+                    If you still want to use the built-in heartbeat functionality in Classic, add <text class="mono">-DdisableHeartbeat=false</text> to your server start script.
+                </p>
+            </li>
+        </ul>
+        <br>
+
+        <h4 id="1.17"><u>1.17 to 1.17.1</u></h4>
+        <ul>
+            <li>
+                <p>
+                    Follow steps from the <a href="https://betacraft.uk/heartbeat-tutorial#a1.0.16">a1.0.16 to 1.16.5</a> guide, except at step 2 also add: <br><text class="mono">--add-opens=java.base/sun.net.www.protocol.http=ALL-UNNAMED</text>
+                </p>
+                <p>
+                    The final script should look like this:
+                </p>
+                <p class="mono">
+                    java --add-opens=java.base/sun.net.www.protocol.http=ALL-UNNAMED -javaagent:serverlist-agent.jar -jar minecraft_server.jar nogui
+                </p>
+            </li>
+        </ul>
+        <br>
+        
+
+        <h4 id="1.18"><u>1.18 and later</u></h4>
+        <p>
+            ❗️<u>Before proceeding with the next step, make sure you've run your 1.18+ server at least once before.</u>
+        </p>
+        <ol>
+            <li>
+                <p>
+                    <a href="https://github.com/betacraftuk/serverlist-agent/releases/latest/download/serverlist-agent.jar">Download the serverlist agent</a>, save it to your server directory.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Extract <text class="mono">META-INF</text> from your server jar into your server directory.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Open up <text class="mono">META-INF/classpath-joined</text> in a text editor. Select the <u>whole text</u> and copy it.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Create your server start script using this template:
+                </p>
+                <p class="mono">
+                    java --add-opens=java.base/sun.net.www.protocol.http=ALL-UNNAMED -javaagent:serverlist-agent.jar -cp <mark>[PASTE THE TEXT HERE]</mark> net.minecraft.server.Main nogui
+                </p>
+                <p>
+                    ⚠️ If you're running the server on any other system than Windows, replace all instances of "<text class="mono">;</text>" with "<text class="mono">:</text>"
+                </p>
+            </li>
+            <li>
+                <p>
+                    Start the server using the newly crafted start script. If you see that BetacraftPing loaded, proceed with the next step. <br><text class="span--note">(if not, contact us for support on our Discord server)</text>
+                </p>
+            </li>
+            <li>
+                <p>
+                    Open up <text class="mono">betacraft/ping_details.json</text> in a text editor. Modify it accordingly for your needs, and save.<br>Explanation for each setting can be found <a href="https://betacraft.uk/heartbeat-tutorial#settings-bukkit">here</a>.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Restart the server.
+                </p>
+            </li>
+            <li>
+                <p>
+                    You can now remove the <text class="mono">META-INF</text> directory extracted earlier.
+                </p>
+            </li>
+        </ol>
+
+        <hr>
+        <h3 id="codie-remakes">Codie's <u>a1.0.5-a1.0.14</u> server remakes</h3>
+        <span class="span--note">
+            <i>You can find the remakes <a href="https://github.com/craftycodie/Minecraft-Early-Alpha-Server-Software/releases" target="_blank">here</a>.</i>
+        </span>
+        <ul>
+            <li>
+                <p>
+                    Follow steps from the <a href="https://betacraft.uk/heartbeat-tutorial#16a">a1.0.15</a> guide, but also add: <text class="mono">-Dmain=MinecraftServer</text>
+                </p>
+                <p>
+                    The final script should look like this:
+                </p>
+                <p class="mono">
+                    java -Dmain=MinecraftServer -DmojangAuth=true -javaagent:serverlist-agent.jar -jar minecraft_server.jar nogui
+                </p>
+            </li>
+        </ul>
+
+        <hr>
+        <h3 id="15a">MrLordSith's <u>c0.0.15a</u> server mod</h3>
+        <span class="span--note">
+            <i>You can find the server mod <a href="https://files.betacraft.uk/fileshare/15a_server_0.0.4a.jar" target="_blank">here</a>.</i>
+        </span>
+        <ul>
+            <li>
+                <p>
+                    Follow steps from the <a href="https://betacraft.uk/heartbeat-tutorial#16a">c0.0.16a_02 to c0.30</a> guide, but also add: <br><text class="mono">-Dtype=cmms -Dmain=p000com.mojang.minecraft.server.MinecraftServer</text>
+                </p>
+                <p>
+                    The final script should look like this:
+                </p>
+                <p class="mono">
+                    java -Dtype=cmms -Dmain=p000com.mojang.minecraft.server.MinecraftServer -DmojangAuth=true -javaagent:serverlist-agent.jar -jar minecraft_server.jar
+                </p>
+            </li>
+        </ul>
+
+        <hr>
+        <h3 id="mcgalaxy">MCGalaxy 1.9.5.0+</h3>
+        <span class="span--note">
+            <i>MCGalaxy is available <a href="https://www.classicube.net/mcg/download/" target="_blank">here</a>.</i>
+        </span>
+        <ol>
+            <li>
+                <p>
+                    <a href="https://github.com/forkiesassds/MCGalaxy-Stuff/blob/master/BetacraftV2Heartbeat.cs" target="_blank">Download the heartbeat plugin</a>, save it to your <text class="mono">plugins</text> directory.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Run the MCGalaxy server.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Execute commands:<br>
+                    <text class="mono">/pcompile BetacraftV2Heartbeat</text><br>
+                    <text class="mono">/pload BetacraftV2Heartbeat</text>
+                </p>
+            </li>
+            <li>
+                <p>
+                    Open up <text class="mono">plugins/bcv2/heartbeat.properties</text> in a text editor. Modify it accordingly for your needs, and save.<br>Explanation for each setting can be found in the config file, or <a href="https://betacraft.uk/heartbeat-tutorial#settings-bukkit">here</a>.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Execute command: <text class="mono">/server reload</text>
+                </p>
+            </li>
+        </ol>
+
+        <hr>
+        <h3 id="bukkit">Bukkit or Spigot servers</h3>
+        <span class="span--note">
+            <i>You can get Uberbukkit (for b1.0-b1.7.3) <a href="https://betacraft.uk/utilities" target="_blank">here</a>.</i>
+            <i>Bukkit archives are available <a href="https://getbukkit.org/download/craftbukkit" target="_blank">here</a>
+                 and <a href="https://drive.google.com/drive/folders/0B3_qSeCQW2vKSy13TVdKWWhNQ3M" target="_blank">here</a>.</i>
+        </span>
+        <h4><u>b1.0 (Uberbukkit) to 1.21.2</u></h4>
+        <ol>
+            <li>
+                <p>
+                    <a href="https://github.com/betacraftuk/serverlist-plugin/releases/latest/download/serverlist-plugin.jar">Download the serverlist plugin</a>, save it to your <text class="mono">plugins</text> directory.
+                </p>
+            </li>
+            <li>
+                <p>
+                    If you're not running Poseidon or Uberbukkit, also download <a href="https://repo1.maven.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar" target="_blank">GSON</a>, and save it as "gson.jar" in <text class="mono">plugins/BetacraftPing/</text> directory (which you need to create).
+                </p>
+            </li>
+            <li>
+                <p>
+                    Start the server. If you see that BetacraftPing loaded, proceed with the next step. <text class="span--note">(if not, contact us for support on our Discord server)</text>
+                </p>
+            </li>
+            <li>
+                <p>
+                    Open up <text class="mono">plugins/BetacraftPing/ping_details.json</text> in a text editor. Modify it accordingly for your needs, and save.<br>Explanation for each setting can be found <a href="https://betacraft.uk/heartbeat-tutorial#settings-bukkit">here</a>.
+                </p>
+            </li>
+            <li>
+                <p>
+                    Restart or <text class="mono">/reload</text> the server.
+                </p>
+            </li>
+        </ol>
+        <hr>
+
+        <h3 id="modern-java-note">A note about Java 9 or later</h3>
+        <ul>
+            <p>
+                ⚠️ To make serverlist-agent work with Java 9 or later, you also need to add this to your start script right after 'java': <br><text class="mono">--add-opens=java.base/sun.net.www.protocol.http=ALL-UNNAMED</text>
+            </p>
+        </ul>
+
+        <hr>
+
+        <h2>Heartbeat configuration settings</h2>
+        <h3 id="settings-bukkit">Server list agent and Bukkit plugin settings</h3>
+        <pre class="mono">{
+    "game_version": "a1.0.15",
+    "protocol": "alpha_13",
+    "name": "A Minecraft server",
+    "description": "",
+    "private_key": "",
+    "socket": "49.12.205.146:25565",
+    "category": "alpha",
+    "v1_version": "a1.0.15",
+    "send_players": true
+}
+</pre>
+
+        <table>
+            <tbody><tr class="table-header">
+                <td class="table-header"><b>Setting</b></td>
+                <td class="table-header"><b>Notes</b></td>
+            </tr>
+            <tr>
+                <td>game_version</td>
+                <td class="wrap">Game version ID, as presented in Betacraft launcher.</td>
+            </tr>
+            <tr>
+                <td>protocol</td>
+                <td class="wrap">Protocol ID, from the <text class="mono">protocolVersion</text> property held in <text class="mono">.betacraft/versions/jsons/[version].info</text></td>
+            </tr>
+            <tr>
+                <td>name</td>
+                <td class="wrap">A server's name might be max 64 characters.</td>
+            </tr>
+            <tr>
+                <td>description</td>
+                <td class="wrap">A server's description might be max 256 characters.</td>
+            </tr>
+            <tr>
+                <td>private_key</td>
+                <td class="wrap">Private key provided by us, upon verifying your server. It is required to set an icon for the server, change server category and use a domain for your server address.</td>
+            </tr>
+            <tr>
+                <td>socket</td>
+                <td class="wrap">Address for joining the server, including the port.</td>
+            </tr>
+            <tr>
+                <td>category</td>
+                <td class="wrap">Category in which the server should appear. Requires a valid <text class="mono">private_key</text>. Possible values: classic, indev, infdev, alpha, beta, release</td>
+            </tr>
+            <tr>
+                <td>v1_version</td>
+                <td class="wrap">Game version provided for Betacraft launcher v1 to use. Can be set to a mod name from mod repository.</td>
+            </tr>
+            <tr>
+                <td>send_players</td>
+                <td class="wrap">Whether to share online playernames with the server list API or just the player count.</td>
+            </tr>
+        </tbody></table>
+        <br>
+
+        <h3>MCGalaxy</h3>
+        <p>
+            Comments for MCGalaxy plugin settings can be found inside the config file itself: <text class="mono">plugins/bcv2/heartbeat.properties</text>
+        </p>
+
+        <hr>
+
+        <h2 id="setting-icon">Setting an icon</h2>
+        <p>
+            To set an icon, your server must be verified, and you must supply the server list agent/plugin with the server's private key.
+        </p>
+        <br>
+        <h3>⚠️ Prerequisites</h3>
+        <p>
+            Your server icon shall be provided in PNG format and not exceed 128x128 in resolution and 64 KiB in size. We reserve the right to revoke verification status of servers which icons we deem inappropriate or malicious.
+        </p>
+        <br>
+        <h3>Bukkit plugin</h3>
+        <p>
+            Put your icon in <text class="mono">plugins/BetacraftPing/</text>. Call the file <text class="mono">server_icon.png</text>. It will apply upon server restart or <text class="mono">/reload</text>
+        </p>
+        <br>
+        <h3>Server list agent</h3>
+        <p>
+            Put your icon in <text class="mono">betacraft/</text>. Call the file <text class="mono">server_icon.png</text>. It will apply upon server restart.
+        </p>
+        <br>
+        <h3>MCGalaxy plugin</h3>
+        <p>
+            Put your icon in <text class="mono">plugins/bcv2/</text>. Call the file <text class="mono">icon.png</text>. It will apply upon <text class="mono">/server reload</text>
+        </p>
+        <hr>
+
+    </section>
+</main>
+
+    <footer class="footer" aria-label="Footer containing legal information">
+        Betacraft 2013-2026 — This website is not affiliated with Mojang.
+        <a class="footer__link" href="https://betacraft.uk/legal#terms-of-service">Terms of Service</a>
+        | <a class="footer__link" href="https://betacraft.uk/legal#privacy-policy">Privacy Policy</a>
+    </footer>
+
+
+<protonpass-root-228d data-protonpass-role="root" data-protonpass-theme="os"><template shadowrootmode="closed"></template></protonpass-root-228d></body></html>

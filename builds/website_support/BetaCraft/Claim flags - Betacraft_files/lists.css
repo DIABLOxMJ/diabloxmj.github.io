@@ -1,0 +1,14 @@
+li {
+    padding: 3px;
+}
+
+li:focus {
+    color: #e0d0d0;
+    background-color: midnightblue;
+    border: 1px dashed white;
+    padding: 2px;
+}
+
+.padding__20 {
+    padding-left: 20px;
+}
