@@ -1,0 +1,116 @@
+.button {
+	width: 7% !important;
+}
+
+.frame-storage {
+	background-color: var(--color-frame);
+	width: 3000px !important;
+	max-width: 3000px !important;
+	height: max-content;
+	margin: 15px;
+	padding: 15px;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px var(--color-frame-shadow);
+	border: 1px solid #2d2d37;
+	display: flex;
+	flex-direction: column;
+}
+
+.frame-storage > h2 {
+	gap: 2%;
+	display: flex;
+	flex-direction: row !important;
+}
+
+.frame-storage > hr {
+	margin-top: -10px;
+}
+
+.frame-main {
+	width: 1800px !important;
+	max-width: 1800px !important;
+	height: 570px !important;
+	max-height: 570px !important;
+	display: flex;
+	flex-direction: row;
+}
+
+.frame-code {
+	width: 50%;
+	margin-top: -30px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.block-code p {
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #a1a1aa;
+}
+
+.editor-container {
+	flex: 1;
+	background-color: #1d1f21;
+	border: 1px solid rgba(70, 70, 70, 1);
+	border-radius: 6px;
+}
+
+.editor-container:focus-within {
+	border-color: rgba(90, 90, 90, 1);
+}
+
+.editor-textarea {
+	font-family: 'Fira Code', Consolas, Monaco, 'Andale Mono', monospace !important;
+	background: transparent !important;
+	width: 100%;
+	height: 240px;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	color: #ffffff !important;
+	caret-color: #ffffff;
+	padding: 10px !important;
+	margin: 1px !important;
+	border: none !important;
+	tab-size: 2 !important;
+}
+.editor-textarea {
+	resize: none;
+	outline: none;
+}
+
+.resizer {
+	margin: 10px;
+	padding: 6px;
+	background-color: rgba(70, 70, 70, 1);
+	cursor: col-resize;
+	transition: background-color 0.2s ease;
+	user-select: none;
+}
+
+.resizer:hover, .resizer.dragging {
+	background-color: rgba(90, 90, 90, 1);
+}
+
+.frame-result {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	flex: 1;
+	background-color: #ffffff;
+	display: flex;
+	flex-direction: column;
+}
+
+.sandbox {
+	width: 100%;
+	height: 100%;
+	border: none;
+	display: block;
+}
+
+.sandbox.no-pointer {
+	pointer-events: none;
+}

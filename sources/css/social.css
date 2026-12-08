@@ -60,7 +60,7 @@ h2 {
 }
 
 .frame-list {
-	max-height: 28vw;
+	max-height: 30vw;
 	overflow-y: auto;
 	overscroll-behavior: contain; /* Empêche le rebond / la propagation du scroll à la fenêtre */
 }
