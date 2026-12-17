@@ -1,2 +1,5 @@
 [01/12/2026]
 - Publication
+
+[17/12/2026]
+- Changement de texture pour la Tuff Bricks, afin de ressemblé à autres briques.
