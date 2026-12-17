@@ -79,7 +79,9 @@ h2 {
 	padding: 42px 34px 36px;
 	display: flex;
 	flex-direction: row;
-	align-items: center
+	align-items: center;
+	overflow-y: unset !important;
+	overscroll-behavior: unset !important;
 }
 
 .frame-card img {
