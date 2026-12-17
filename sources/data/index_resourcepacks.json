@@ -10,10 +10,10 @@
 		"sourceCreator": "Vattic",
 		"sourceLink": "https://faithfulpack.net/",
 		"screen": {
-			"1": "sources/img/packs/faithful_legacy/faithful_screen_1.png",
-			"2": "sources/img/packs/faithful_legacy/faithful_screen_2.png",
-			"3": "sources/img/packs/faithful_legacy/faithful_screen_3.png",
-			"4": "sources/img/packs/faithful_legacy/faithful_screen_4.png"
+			"1": "sources/img/packs/faithful_legacy/faithful_screen_1.jpg",
+			"2": "sources/img/packs/faithful_legacy/faithful_screen_2.jpg",
+			"3": "sources/img/packs/faithful_legacy/faithful_screen_3.jpg",
+			"4": "sources/img/packs/faithful_legacy/faithful_screen_4.jpg"
 		},
 		"list": {
 			"93": {
@@ -47,6 +47,24 @@
 		}
 	},
 	{
+		"id": "FaithfulWE",
+		"name": "Faithful_Legacy_WE",
+		"title": "Faithful Legacy (Winter Edition)",
+		"description": "Le pack de textures est un pack extension pour transformer le monde en mode hivernale.",
+		"ico": "sources/img/packs/faithful_legacy_we/faithful_logo.png",
+		"banner": "sources/img/packs/faithful_legacy/faithful_banner.png",
+		"folder": "packs/Faithful_Legacy_WE",
+		"screen": {
+			"1": "sources/img/packs/faithful_legacy_we/faithful_screen_1.jpg"
+		},
+		"list": {
+			"99": {
+				"version": "26.3",
+				"download": "packs/Faithful_Legacy_WE/Faithful_Legacy_WE_26.3.zip"
+			}
+		}
+	},
+	{
 		"id": "Beta",
 		"name": "Beta_Legacy",
 		"title": "Beta Legacy",
@@ -55,10 +73,10 @@
 		"banner": "sources/img/packs/beta_legacy/beta_banner.png",
 		"folder": "packs/Beta_Legacy",
 		"screen": {
-			"1": "sources/img/packs/beta_legacy/beta_screen_1.png",
-			"2": "sources/img/packs/beta_legacy/beta_screen_2.png",
-			"3": "sources/img/packs/beta_legacy/beta_screen_3.png",
-			"4": "sources/img/packs/beta_legacy/beta_screen_4.png"
+			"1": "sources/img/packs/beta_legacy/beta_screen_1.jpg",
+			"2": "sources/img/packs/beta_legacy/beta_screen_2.jpg",
+			"3": "sources/img/packs/beta_legacy/beta_screen_3.jpg",
+			"4": "sources/img/packs/beta_legacy/beta_screen_4.jpg"
 		},
 		"list": {
 			"93": {
@@ -100,10 +118,10 @@
 		"banner": "sources/img/packs/alpha_legacy/alpha_banner.png",
 		"folder": "packs/Alpha_Legacy",
 		"screen": {
-			"1": "sources/img/packs/alpha_legacy/alpha_screen_1.png",
-			"2": "sources/img/packs/alpha_legacy/alpha_screen_2.png",
-			"3": "sources/img/packs/alpha_legacy/alpha_screen_3.png",
-			"4": "sources/img/packs/alpha_legacy/alpha_screen_4.png"
+			"1": "sources/img/packs/alpha_legacy/alpha_screen_1.jpg",
+			"2": "sources/img/packs/alpha_legacy/alpha_screen_2.jpg",
+			"3": "sources/img/packs/alpha_legacy/alpha_screen_3.jpg",
+			"4": "sources/img/packs/alpha_legacy/alpha_screen_4.jpg"
 		},
 		"list": {
 			"94": {
