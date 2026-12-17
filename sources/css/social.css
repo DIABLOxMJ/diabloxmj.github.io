@@ -80,8 +80,6 @@ h2 {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	overflow-y: unset !important;
-	overscroll-behavior: unset !important;
 }
 
 .frame-card img {

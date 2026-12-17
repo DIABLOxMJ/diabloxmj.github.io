@@ -11,6 +11,17 @@
 	max-height: unset !important;
 }
 
+.frame-card {
+	padding-right: 5px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	max-height: 180px;
+}
+
+.frame-selector > #list_dl {
+	padding-top: 25px;
+}
+
 .frame-card-pack {
 	display: flex;
 	flex-direction: column;
