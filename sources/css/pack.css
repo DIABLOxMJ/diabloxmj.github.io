@@ -115,8 +115,7 @@
 /* Visionneuse d'image */
 .container-img-viewer {
 	width: auto;
-	height: 80%;
-	margin-top: 15px;
+	margin-top: 20px;
 	background-color: var(--color-frame);
 	box-shadow: 0 8px 16px var(--color-frame-shadow);
 	border-radius: 8px;

@@ -41,6 +41,10 @@
 
 .frame-card {
 	width: auto;
+	padding-right: 5px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	max-height: 165px;
 }
 
 .frame-box {
@@ -57,7 +61,7 @@
 	display: flex;
 	justify-content: center;
 	width: 100%;
-	padding: 8px 12px;
+	padding: 8px 8px;
 	background: linear-gradient(#9e9e9e, #4e4e4e);
 	color: #ffffff;
 	text-shadow: #303030 1px 1px;
