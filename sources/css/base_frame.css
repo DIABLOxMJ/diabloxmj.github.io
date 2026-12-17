@@ -33,6 +33,10 @@
 	backdrop-filter: blur(4px);
 }
 
+.frame-selector > #list_dl {
+	padding-top: 25px;
+}
+
 #container-download {
 	overflow-y: auto;
 	overscroll-behavior: contain; /* Empêche le rebond / la propagation du scroll à la fenêtre */
@@ -44,7 +48,7 @@
 	padding-right: 5px;
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	max-height: 165px;
+	max-height: 180px;
 }
 
 .frame-box {
